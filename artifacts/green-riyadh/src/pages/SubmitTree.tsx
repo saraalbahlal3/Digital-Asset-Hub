@@ -71,11 +71,15 @@ export default function SubmitTree() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   
-  // Get locationId from URL search params if coming from map
+  // Get locationId + districtId from URL search params if coming from map
   const searchParams = new URLSearchParams(window.location.search);
   const prefillLocationId = searchParams.get('locationId');
+  const prefillDistrictId = searchParams.get('districtId');
 
-  const [selectedDistrict, setSelectedDistrict] = useState<string>(user?.districtId?.toString() || "");
+  // Initialise district from URL param first, then fall back to user's home district
+  const [selectedDistrict, setSelectedDistrict] = useState<string>(
+    prefillDistrictId || user?.districtId?.toString() || ""
+  );
 
   const { data: districts } = useListDistricts();
   const { data: locations, isLoading: loadingLocations } = useListLocations({
@@ -94,15 +98,12 @@ export default function SubmitTree() {
     },
   });
 
-  // Automatically select district if prefilled location provides it
+  // Reset location selection when district changes manually (not from URL prefill)
   useEffect(() => {
-    if (prefillLocationId && locations) {
-      const loc = locations.find(l => l.id.toString() === prefillLocationId);
-      if (loc) {
-        setSelectedDistrict(loc.districtId.toString());
-      }
+    if (!prefillLocationId) {
+      form.setValue('locationId', undefined as any);
     }
-  }, [prefillLocationId, locations]);
+  }, [selectedDistrict]);
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
     submitMutation.mutate({ data: values }, {
@@ -170,8 +171,8 @@ export default function SubmitTree() {
                       <FormItem>
                         <FormLabel>{t.location}</FormLabel>
                         <Select 
-                          onValueChange={field.onChange} 
-                          defaultValue={field.value?.toString()}
+                          onValueChange={field.onChange}
+                          value={field.value?.toString() ?? ""}
                           disabled={!selectedDistrict || loadingLocations}
                         >
                           <FormControl>
