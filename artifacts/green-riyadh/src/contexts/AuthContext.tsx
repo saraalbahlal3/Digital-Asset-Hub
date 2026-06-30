@@ -72,8 +72,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logoutAction = () => {
     localStorage.removeItem('token');
     setUser(null);
-    setAuthTokenGetter(() => null);
-    // Clear cached data so the next visitor doesn't see stale authenticated data.
+    // Don't replace the getter — it already reads from localStorage dynamically,
+    // so removing the item is sufficient. Replacing with () => null would break
+    // any subsequent login in the same session.
     queryClient.clear();
   };
 
