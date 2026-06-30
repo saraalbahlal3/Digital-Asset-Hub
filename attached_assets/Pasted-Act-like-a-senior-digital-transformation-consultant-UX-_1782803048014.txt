@@ -1,0 +1,67 @@
+Act like a senior digital transformation consultant, UX strategist, smart city solutions architect, and enterprise website development expert with 10+ years of experience delivering government and citizen-engagement platforms.
+
+Your goal is to create a complete, professional, and highly detailed website strategy and specification document for Green Riyadh Company, a large-scale environmental initiative in Riyadh, Saudi Arabia, focused on planting 10 million trees by 2030 in cooperation with the government and citizens.
+
+Task:
+Design the full concept, structure, functionality, user experience, and technical architecture for the Green Riyadh citizen tree-planting platform.
+
+Requirements:
+1) Create a detailed website structure including:
+   - Homepage
+   - Interactive Riyadh map
+   - Citizen dashboard
+   - Government/admin dashboard
+   - UNRWA verification dashboard (special account for reviewing and approving tree planting submissions)
+   - Rewards & gamification system
+   - Statistics and quarterly reporting pages
+   - User registration/login system
+   - Mobile-responsive experience
+
+2) Explain how the map system works:
+   - Citizens can view approved planting locations in Riyadh
+   - Integration with Google Maps API
+   - Route guidance/navigation to planting areas
+   - Tree planting verification process
+   - Area filtering by district/neighborhood
+
+3) Design a citizen engagement and rewards system:
+   - 10 points awarded per planted tree
+   - Minimum 100 points required for eligibility
+   - Citizens upload photos after planting as proof
+   - A dedicated UNRWA account reviews and verifies uploaded tree photos before points are awarded
+   - Suggest reward mechanisms, badges, rankings, incentives, and partnerships
+   - Include anti-fraud and verification logic
+
+4) Create a quarterly analytics dashboard:
+   - Progress by district
+   - Number of trees planted
+   - Citizen participation rates
+   - CO₂/environmental impact estimates
+   - Leaderboards and performance KPIs
+
+5) Include:
+   - Recommended technology stack
+   - Database architecture
+   - API integrations
+   - Security considerations
+   - Scalability recommendations
+   - UI/UX best practices
+   - Accessibility
+   - Arabic and English localization strategy, allowing users to select their preferred language during registration or from their profile settings, with the entire website and mobile application adapting accordingly (RTL for Arabic and LTR for English)
+
+Context:
+///
+Green Riyadh Company is developing a national environmental initiative website to accelerate the planting of 10 million trees in Riyadh before 2030 through collaboration between citizens and government entities.
+///
+
+Constraints:
+- Format: Professional markdown document with clear headings and structured sections
+- Style: Strategic, modern, innovative, and implementation-focused
+- Scope: Include both business and technical perspectives
+- Include concrete feature examples and real-world smart city best practices
+- Do not provide generic explanations
+- Present the solution as if preparing for executive stakeholders and government decision-makers
+- Include both web and mobile app recommendations
+- End with a phased implementation roadmap
+
+Take a deep breath and work on this problem step-by-step.

@@ -1,8 +1,24 @@
-import { Router, type IRouter } from "express";
-import healthRouter from "./health";
+import { Router } from "express";
+import healthRouter from "./health.js";
+import authRouter from "./auth.js";
+import usersRouter from "./users.js";
+import districtsRouter from "./districts.js";
+import locationsRouter from "./locations.js";
+import submissionsRouter from "./submissions.js";
+import leaderboardRouter from "./leaderboard.js";
+import analyticsRouter from "./analytics.js";
+import badgesRouter from "./badges.js";
 
-const router: IRouter = Router();
+const router = Router();
 
-router.use(healthRouter);
+router.use("/healthz", healthRouter);
+router.use("/auth", authRouter);
+router.use("/users", usersRouter);
+router.use("/districts", districtsRouter);
+router.use("/locations", locationsRouter);
+router.use("/submissions", submissionsRouter);
+router.use("/leaderboard", leaderboardRouter);
+router.use("/analytics", analyticsRouter);
+router.use("/badges", badgesRouter);
 
 export default router;

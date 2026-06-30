@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Green Riyadh Platform"
+version = "1.0.0"
+id = "artifacts/green-riyadh"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25233
+
+[services.development]
+run = "pnpm --filter @workspace/green-riyadh run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/green-riyadh", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/green-riyadh/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25233"
+BASE_PATH = "/"

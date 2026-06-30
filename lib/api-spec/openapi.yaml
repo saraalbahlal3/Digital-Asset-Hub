@@ -3,20 +3,36 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Green Riyadh citizen tree-planting platform API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Authentication
+  - name: users
+    description: User management
+  - name: districts
+    description: Riyadh districts
+  - name: locations
+    description: Approved planting locations
+  - name: submissions
+    description: Tree planting submissions
+  - name: leaderboard
+    description: Rankings and leaderboard
+  - name: analytics
+    description: Statistics and analytics
+  - name: badges
+    description: Badges and rewards
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +40,458 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  # AUTH
+  /auth/register:
+    post:
+      operationId: register
+      tags: [auth]
+      summary: Register a new citizen account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterInput"
+      responses:
+        "201":
+          description: Registered
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "400":
+          description: Validation error
+
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginInput"
+      responses:
+        "200":
+          description: Authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "401":
+          description: Invalid credentials
+
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [auth]
+      summary: Logout
+      responses:
+        "204":
+          description: Logged out
+
+  /auth/me:
+    get:
+      operationId: getMe
+      tags: [auth]
+      summary: Get current user
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          description: Not authenticated
+
+  # USERS
+  /users:
+    get:
+      operationId: listUsers
+      tags: [users]
+      summary: List all users (admin)
+      parameters:
+        - name: role
+          in: query
+          schema:
+            type: string
+            enum: [citizen, admin, verifier]
+        - name: page
+          in: query
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of users
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserListResponse"
+
+  /users/{id}:
+    get:
+      operationId: getUser
+      tags: [users]
+      summary: Get user by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: User
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "404":
+          description: Not found
+
+    patch:
+      operationId: updateUser
+      tags: [users]
+      summary: Update user profile
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserUpdate"
+      responses:
+        "200":
+          description: Updated user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /users/{id}/badges:
+    get:
+      operationId: getUserBadges
+      tags: [users]
+      summary: Get badges for a user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of earned badges
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UserBadge"
+
+  # DISTRICTS
+  /districts:
+    get:
+      operationId: listDistricts
+      tags: [districts]
+      summary: List all Riyadh districts
+      responses:
+        "200":
+          description: List of districts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/District"
+
+  /districts/{id}:
+    get:
+      operationId: getDistrict
+      tags: [districts]
+      summary: Get district by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: District
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/District"
+
+  # PLANTING LOCATIONS
+  /locations:
+    get:
+      operationId: listLocations
+      tags: [locations]
+      summary: List approved planting locations
+      parameters:
+        - name: districtId
+          in: query
+          schema:
+            type: integer
+        - name: available
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: List of locations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PlantingLocation"
+
+    post:
+      operationId: createLocation
+      tags: [locations]
+      summary: Create a new planting location (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlantingLocationInput"
+      responses:
+        "201":
+          description: Created location
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlantingLocation"
+
+  /locations/{id}:
+    get:
+      operationId: getLocation
+      tags: [locations]
+      summary: Get planting location by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Location
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlantingLocation"
+
+  # SUBMISSIONS
+  /submissions:
+    get:
+      operationId: listSubmissions
+      tags: [submissions]
+      summary: List tree planting submissions
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, approved, rejected]
+        - name: userId
+          in: query
+          schema:
+            type: integer
+        - name: districtId
+          in: query
+          schema:
+            type: integer
+        - name: page
+          in: query
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of submissions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubmissionListResponse"
+
+    post:
+      operationId: createSubmission
+      tags: [submissions]
+      summary: Submit a tree planting (citizen)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubmissionInput"
+      responses:
+        "201":
+          description: Created submission
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Submission"
+
+  /submissions/{id}:
+    get:
+      operationId: getSubmission
+      tags: [submissions]
+      summary: Get submission by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Submission
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Submission"
+
+  /submissions/{id}/verdict:
+    patch:
+      operationId: verdictSubmission
+      tags: [submissions]
+      summary: Approve or reject a submission (verifier)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubmissionVerdict"
+      responses:
+        "200":
+          description: Updated submission
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Submission"
+
+  # LEADERBOARD
+  /leaderboard:
+    get:
+      operationId: getLeaderboard
+      tags: [leaderboard]
+      summary: Get citizen leaderboard
+      parameters:
+        - name: districtId
+          in: query
+          schema:
+            type: integer
+        - name: period
+          in: query
+          schema:
+            type: string
+            enum: [alltime, monthly, quarterly]
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Leaderboard
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LeaderboardEntry"
+
+  # ANALYTICS
+  /analytics/summary:
+    get:
+      operationId: getAnalyticsSummary
+      tags: [analytics]
+      summary: Get platform summary stats
+      responses:
+        "200":
+          description: Summary statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalyticsSummary"
+
+  /analytics/quarterly:
+    get:
+      operationId: getQuarterlyAnalytics
+      tags: [analytics]
+      summary: Get quarterly progress report
+      parameters:
+        - name: year
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Quarterly stats
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/QuarterlyStats"
+
+  /analytics/districts:
+    get:
+      operationId: getDistrictAnalytics
+      tags: [analytics]
+      summary: Get analytics broken down by district
+      responses:
+        "200":
+          description: District analytics
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DistrictAnalytics"
+
+  # BADGES
+  /badges:
+    get:
+      operationId: listBadges
+      tags: [badges]
+      summary: List all available badges
+      responses:
+        "200":
+          description: List of badges
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Badge"
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +499,387 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    # AUTH
+    RegisterInput:
+      type: object
+      required: [name, nameAr, email, password, districtId]
+      properties:
+        name:
+          type: string
+        nameAr:
+          type: string
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 8
+        districtId:
+          type: integer
+        language:
+          type: string
+          enum: [en, ar]
+          default: en
+
+    LoginInput:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+
+    AuthResponse:
+      type: object
+      required: [user, token]
+      properties:
+        user:
+          $ref: "#/components/schemas/User"
+        token:
+          type: string
+
+    # USERS
+    User:
+      type: object
+      required: [id, name, nameAr, email, role, points, treesPlanted, districtId, language, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        nameAr:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+          enum: [citizen, admin, verifier]
+        points:
+          type: integer
+        treesPlanted:
+          type: integer
+        districtId:
+          type: integer
+        districtName:
+          type: ["string", "null"]
+        language:
+          type: string
+          enum: [en, ar]
+        avatarUrl:
+          type: ["string", "null"]
+        rank:
+          type: ["integer", "null"]
+        createdAt:
+          type: string
+          format: date-time
+
+    UserUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        nameAr:
+          type: string
+        language:
+          type: string
+          enum: [en, ar]
+        districtId:
+          type: integer
+        avatarUrl:
+          type: string
+
+    UserListResponse:
+      type: object
+      required: [users, total, page, limit]
+      properties:
+        users:
+          type: array
+          items:
+            $ref: "#/components/schemas/User"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+
+    # DISTRICTS
+    District:
+      type: object
+      required: [id, name, nameAr, targetTrees, plantedTrees, lat, lng]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        nameAr:
+          type: string
+        targetTrees:
+          type: integer
+        plantedTrees:
+          type: integer
+        activeLocations:
+          type: integer
+        lat:
+          type: number
+        lng:
+          type: number
+        progressPercent:
+          type: number
+
+    # LOCATIONS
+    PlantingLocation:
+      type: object
+      required: [id, districtId, districtName, lat, lng, name, nameAr, capacity, treesPlanted, isActive]
+      properties:
+        id:
+          type: integer
+        districtId:
+          type: integer
+        districtName:
+          type: string
+        districtNameAr:
+          type: string
+        lat:
+          type: number
+        lng:
+          type: number
+        name:
+          type: string
+        nameAr:
+          type: string
+        description:
+          type: ["string", "null"]
+        descriptionAr:
+          type: ["string", "null"]
+        capacity:
+          type: integer
+        treesPlanted:
+          type: integer
+        isActive:
+          type: boolean
+
+    PlantingLocationInput:
+      type: object
+      required: [districtId, lat, lng, name, nameAr, capacity]
+      properties:
+        districtId:
+          type: integer
+        lat:
+          type: number
+        lng:
+          type: number
+        name:
+          type: string
+        nameAr:
+          type: string
+        description:
+          type: string
+        descriptionAr:
+          type: string
+        capacity:
+          type: integer
+
+    # SUBMISSIONS
+    Submission:
+      type: object
+      required: [id, userId, userName, locationId, locationName, districtId, districtName, photoUrl, status, notes, pointsAwarded, createdAt]
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        userName:
+          type: string
+        userNameAr:
+          type: string
+        locationId:
+          type: integer
+        locationName:
+          type: string
+        locationNameAr:
+          type: string
+        districtId:
+          type: integer
+        districtName:
+          type: string
+        photoUrl:
+          type: string
+        status:
+          type: string
+          enum: [pending, approved, rejected]
+        notes:
+          type: ["string", "null"]
+        pointsAwarded:
+          type: integer
+        verifierId:
+          type: ["integer", "null"]
+        verifierName:
+          type: ["string", "null"]
+        verifiedAt:
+          type: ["string", "null"]
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+
+    SubmissionInput:
+      type: object
+      required: [locationId, photoUrl]
+      properties:
+        locationId:
+          type: integer
+        photoUrl:
+          type: string
+        notes:
+          type: string
+
+    SubmissionVerdict:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [approved, rejected]
+        notes:
+          type: string
+
+    SubmissionListResponse:
+      type: object
+      required: [submissions, total, page, limit]
+      properties:
+        submissions:
+          type: array
+          items:
+            $ref: "#/components/schemas/Submission"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+
+    # LEADERBOARD
+    LeaderboardEntry:
+      type: object
+      required: [rank, userId, name, nameAr, points, treesPlanted, districtName, avatarUrl]
+      properties:
+        rank:
+          type: integer
+        userId:
+          type: integer
+        name:
+          type: string
+        nameAr:
+          type: string
+        points:
+          type: integer
+        treesPlanted:
+          type: integer
+        districtName:
+          type: string
+        districtNameAr:
+          type: string
+        avatarUrl:
+          type: ["string", "null"]
+        badgeCount:
+          type: integer
+
+    # ANALYTICS
+    AnalyticsSummary:
+      type: object
+      required: [totalTrees, targetTrees, totalCitizens, pendingSubmissions, approvedSubmissions, co2AbsorbedTons, districtsActive, progressPercent, treesThisMonth, treesThisQuarter]
+      properties:
+        totalTrees:
+          type: integer
+        targetTrees:
+          type: integer
+        totalCitizens:
+          type: integer
+        pendingSubmissions:
+          type: integer
+        approvedSubmissions:
+          type: integer
+        co2AbsorbedTons:
+          type: number
+        districtsActive:
+          type: integer
+        progressPercent:
+          type: number
+        treesThisMonth:
+          type: integer
+        treesThisQuarter:
+          type: integer
+
+    QuarterlyStats:
+      type: object
+      required: [year, quarter, treesPlanted, citizensParticipated, submissionsApproved, co2AbsorbedTons]
+      properties:
+        year:
+          type: integer
+        quarter:
+          type: integer
+        treesPlanted:
+          type: integer
+        citizensParticipated:
+          type: integer
+        submissionsApproved:
+          type: integer
+        co2AbsorbedTons:
+          type: number
+
+    DistrictAnalytics:
+      type: object
+      required: [districtId, districtName, districtNameAr, treesPlanted, targetTrees, progressPercent, activeCitizens, topContributor]
+      properties:
+        districtId:
+          type: integer
+        districtName:
+          type: string
+        districtNameAr:
+          type: string
+        treesPlanted:
+          type: integer
+        targetTrees:
+          type: integer
+        progressPercent:
+          type: number
+        activeCitizens:
+          type: integer
+        topContributor:
+          type: ["string", "null"]
+
+    # BADGES
+    Badge:
+      type: object
+      required: [id, name, nameAr, description, descriptionAr, iconUrl, pointsRequired, treesRequired]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        nameAr:
+          type: string
+        description:
+          type: string
+        descriptionAr:
+          type: string
+        iconUrl:
+          type: string
+        pointsRequired:
+          type: integer
+        treesRequired:
+          type: integer
+
+    UserBadge:
+      type: object
+      required: [badge, earnedAt]
+      properties:
+        badge:
+          $ref: "#/components/schemas/Badge"
+        earnedAt:
+          type: string
+          format: date-time

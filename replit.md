@@ -1,45 +1,61 @@
-# [Project name]
+# Green Riyadh Platform
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A citizen tree-planting platform for Riyadh, Saudi Arabia. Goal: 10 million trees by 2030 via citizen + government collaboration.
 
-## Run & Operate
+## Architecture
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+| Layer | Location | Tech |
+|---|---|---|
+| Frontend | `artifacts/green-riyadh/` | React + Vite + Tailwind + shadcn/ui |
+| API Server | `artifacts/api-server/` | Express 5 + Drizzle ORM |
+| Database | PostgreSQL (Replit DB) | Drizzle schema in `lib/db/src/schema/` |
+| API Client | `lib/api-client-react/` | Generated React Query hooks (orval) |
+| Zod Schemas | `lib/api-zod/` | Generated from OpenAPI spec |
+| OpenAPI Spec | `lib/api-spec/openapi.yaml` | Source of truth |
 
-## Stack
+## Running the app
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+Both workflows must be running:
+- `artifacts/api-server: API Server` — Express on port `$PORT`
+- `artifacts/green-riyadh: web` — Vite dev server on port `$PORT`
 
-## Where things live
+## Auth
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- Custom token-based auth (no Clerk/Replit Auth)
+- Tokens stored in `localStorage` under key `token`
+- `setAuthTokenGetter(() => localStorage.getItem('token'))` is called at module load in `AuthContext.tsx` — this wires all generated hooks to send `Authorization: Bearer <token>`
+- Passwords hashed with SHA-256 + salt `gr_salt_2024`
 
-## Architecture decisions
+## Demo credentials
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@greenriyadh.sa | admin123 |
+| Verifier (UNRWA) | verifier@unrwa.sa | verify123 |
+| Citizen | citizen1@example.com | citizen123 |
 
-## Product
+## Key features
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- **Citizen**: Register, plant tree submission with photo URL, earn 10 pts per approved tree, badges at milestones
+- **Verifier**: UNRWA dashboard — approve/reject pending submissions with notes
+- **Admin**: Platform KPIs, user directory, district management, create planting locations
+- **Public**: Map (Leaflet/OpenStreetMap), leaderboard, analytics, badges gallery
+- **Bilingual**: Arabic (RTL) / English toggle, Noto Kufi Arabic + Inter fonts
+
+## Gamification
+
+- 10 points per approved tree
+- Badges: Seedling (10 pts) → Sapling (50) → Tree Tender (100) → Grove Guardian (250) → Forest Champion (500) → Desert Warrior (1000) → City Guardian (2500) → Legend of Riyadh (5000)
+- Citizens with ≥100 pts are eligible for physical rewards
+
+## Regenerating API client
+
+After changing `lib/api-spec/openapi.yaml`:
+```
+pnpm run codegen
+```
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
-
-## Gotchas
-
-_Populate as you build — sharp edges, "always run X before Y" rules._
-
-## Pointers
-
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- Full bilingual support (Arabic/English) throughout all pages
+- Green desert kingdom aesthetic: forest green + warm desert gold
