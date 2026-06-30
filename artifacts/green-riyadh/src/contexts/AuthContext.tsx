@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { User, setAuthTokenGetter } from '@workspace/api-client-react';
 import { useGetMe } from '@workspace/api-client-react';
 
@@ -23,6 +24,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [lang, setLangState] = useState<Language>('en');
   const [isInitializing, setIsInitializing] = useState(true);
+  const queryClient = useQueryClient();
 
   // Initialize lang from localStorage
   useEffect(() => {
@@ -58,18 +60,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [data, isLoading, error]);
 
   const login = (token: string, newUser: User) => {
-    localStorage.setItem('token', token); // For custom fetch
+    localStorage.setItem('token', token);
     setUser(newUser);
     if (newUser.language) {
       setLang(newUser.language);
     }
+    // Flush the React Query cache so every hook re-fetches with the new token.
+    queryClient.invalidateQueries();
   };
 
   const logoutAction = () => {
     localStorage.removeItem('token');
     setUser(null);
-    // Clear the token getter so subsequent requests don't send a stale token.
     setAuthTokenGetter(() => null);
+    // Clear cached data so the next visitor doesn't see stale authenticated data.
+    queryClient.clear();
   };
 
   return (
