@@ -183,7 +183,7 @@ export default function PlantingMap() {
                       <Navigation className="w-3 h-3 mr-1 rtl:ml-1 rtl:mr-0" />
                       {t.navigate}
                     </Button>
-                    <Link href={`/submit?locationId=${loc.id}`}>
+                    <Link href={`/submit?locationId=${loc.id}&districtId=${loc.districtId}`}>
                       <Button size="sm" className="flex-1 text-xs h-8">
                         <Trees className="w-3 h-3 mr-1 rtl:ml-1 rtl:mr-0" />
                         {t.submitHere}
