@@ -120,7 +120,7 @@ export default function Verify() {
             </motion.div>
             
             <Tabs value={status} onValueChange={(v) => setStatus(v as ListSubmissionsStatus)} className="w-full md:w-[400px]">
-              <TabsList className="grid w-full grid-cols-3 h-14 rounded-2xl bg-black/20 backdrop-blur-md p-1.5 border border-white/10">
+              <TabsList className="grid w-full grid-cols-3 h-14 rounded-2xl bg-white/15 backdrop-blur-md p-1.5 border border-white/20">
                 <TabsTrigger value="pending" className="rounded-xl text-base data-[state=active]:bg-white data-[state=active]:text-primary">
                   {t.pending}
                 </TabsTrigger>
@@ -164,8 +164,8 @@ export default function Verify() {
               <Card className="rounded-[2rem] border-none shadow-lg bg-card overflow-hidden hover:shadow-xl transition-shadow group">
                 <div className="h-64 w-full bg-muted relative overflow-hidden">
                   <img src={sub.photoUrl} alt="Tree" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
-                  <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-black/40 text-white text-xs font-bold backdrop-blur-md border border-white/20">
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent" />
+                  <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-primary/50 text-white text-xs font-bold backdrop-blur-md border border-white/20">
                     ID: #{sub.id}
                   </div>
                   <div className="absolute bottom-4 left-4 right-4">
