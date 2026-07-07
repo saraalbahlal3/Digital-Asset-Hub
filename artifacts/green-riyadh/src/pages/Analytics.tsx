@@ -1,38 +1,35 @@
 import { useAuth } from "@/contexts/AuthContext";
 import { useGetAnalyticsSummary, useGetQuarterlyAnalytics, useGetDistrictAnalytics } from "@workspace/api-client-react";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
-import { Trees, Users, Leaf, Target, Factory } from "lucide-react";
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, Cell } from 'recharts';
+import { Trees, Users, Leaf, Factory } from "lucide-react";
+import { motion } from "framer-motion";
 
 const i18n = {
   en: {
     title: "City Impact",
-    desc: "Tracking our progress towards a sustainable Riyadh",
-    totalTrees: "Total Trees Planted",
+    desc: "Measuring our collective contribution to a sustainable Riyadh.",
+    totalTrees: "Trees Planted",
     target: "10M Target",
     citizens: "Active Citizens",
     co2: "CO₂ Absorbed (Tons)",
-    quarterlyProgress: "Quarterly Planting Progress",
-    districtBreakdown: "District Breakdown",
-    district: "District",
-    planted: "Planted",
+    approved: "Approved Plantings",
+    quarterlyProgress: "Quarterly Growth",
+    districtBreakdown: "District Leaders",
     progress: "Progress",
-    topContributor: "Top Contributor",
   },
   ar: {
     title: "تأثير المدينة",
-    desc: "تتبع تقدمنا نحو رياض مستدامة",
-    totalTrees: "إجمالي الأشجار المزروعة",
+    desc: "قياس مساهمتنا الجماعية نحو رياض مستدامة.",
+    totalTrees: "الأشجار المزروعة",
     target: "هدف 10 ملايين",
     citizens: "مواطنون نشطون",
-    co2: "ثاني أكسيد الكربون الممتص (طن)",
-    quarterlyProgress: "تقدم الزراعة الربع سنوي",
-    districtBreakdown: "تفصيل الأحياء",
-    district: "الحي",
-    planted: "تمت زراعتها",
+    co2: "ثاني أكسيد الكربون (طن)",
+    approved: "الزراعات المعتمدة",
+    quarterlyProgress: "النمو الربع سنوي",
+    districtBreakdown: "الأحياء الرائدة",
     progress: "التقدم",
-    topContributor: "أبرز مساهم",
   }
 };
 
@@ -46,141 +43,149 @@ export default function Analytics() {
 
   const progressPercent = summary ? (summary.totalTrees / summary.targetTrees) * 100 : 0;
 
-  // Format data for Recharts
-  const chartData = quarterly?.map(q => ({
+  const areaData = quarterly?.map(q => ({
     name: `Q${q.quarter} ${q.year}`,
     trees: q.treesPlanted,
-    citizens: q.citizensParticipated
   })) || [];
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-6xl space-y-8">
-      <div>
-        <h1 className="text-3xl font-bold">{t.title}</h1>
-        <p className="text-muted-foreground">{t.desc}</p>
+    <div className="min-h-screen bg-background pb-20">
+      <div className="bg-primary pt-12 pb-24 px-6 relative overflow-hidden">
+        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 mix-blend-overlay"></div>
+        <div className="container mx-auto max-w-6xl relative z-10">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
+            <h1 className="font-display text-4xl md:text-5xl font-bold text-white mb-3">
+              {t.title}
+            </h1>
+            <p className="text-white/80 text-xl font-light">{t.desc}</p>
+          </motion.div>
+        </div>
       </div>
 
-      {/* Top Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="bg-primary text-primary-foreground border-none">
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between mb-4">
-              <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center">
-                <Trees className="w-6 h-6 text-white" />
-              </div>
-            </div>
-            <p className="text-sm font-medium opacity-80">{t.totalTrees}</p>
-            <h2 className="text-3xl font-bold mt-1">{summary?.totalTrees.toLocaleString() || 0}</h2>
-            <div className="mt-4 pt-4 border-t border-white/20">
-              <div className="flex justify-between text-xs mb-1">
-                <span>{progressPercent.toFixed(2)}%</span>
-                <span>{summary?.targetTrees.toLocaleString() || '10,000,000'} {t.target}</span>
-              </div>
-              <Progress value={progressPercent} className="h-1.5 bg-white/20" />
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between mb-4">
-              <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center">
-                <Users className="w-6 h-6 text-accent" />
-              </div>
-            </div>
-            <p className="text-sm font-medium text-muted-foreground">{t.citizens}</p>
-            <h2 className="text-3xl font-bold mt-1">{summary?.totalCitizens.toLocaleString() || 0}</h2>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between mb-4">
-              <div className="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center">
-                <Leaf className="w-6 h-6 text-secondary" />
-              </div>
-            </div>
-            <p className="text-sm font-medium text-muted-foreground">Approved Submissions</p>
-            <h2 className="text-3xl font-bold mt-1">{summary?.approvedSubmissions.toLocaleString() || 0}</h2>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between mb-4">
-              <div className="w-12 h-12 rounded-full bg-stone-500/10 flex items-center justify-center">
-                <Factory className="w-6 h-6 text-stone-500" />
-              </div>
-            </div>
-            <p className="text-sm font-medium text-muted-foreground">{t.co2}</p>
-            <h2 className="text-3xl font-bold mt-1">{summary?.co2AbsorbedTons.toLocaleString() || 0}</h2>
-          </CardContent>
-        </Card>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {/* Chart */}
-        <Card className="col-span-1">
-          <CardHeader>
-            <CardTitle>{t.quarterlyProgress}</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="h-[300px] w-full mt-4" dir="ltr">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
-                  <XAxis 
-                    dataKey="name" 
-                    axisLine={false} 
-                    tickLine={false} 
-                    tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} 
-                    dy={10}
-                  />
-                  <YAxis 
-                    axisLine={false} 
-                    tickLine={false} 
-                    tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }}
-                  />
-                  <Tooltip 
-                    cursor={{ fill: 'hsl(var(--muted)/0.5)' }}
-                    contentStyle={{ borderRadius: '8px', border: '1px solid hsl(var(--border))' }}
-                  />
-                  <Legend iconType="circle" wrapperStyle={{ fontSize: '12px', paddingTop: '10px' }} />
-                  <Bar dataKey="trees" name={lang === 'ar' ? "أشجار" : "Trees"} fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} maxBarSize={50} />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* District Breakdown */}
-        <Card className="col-span-1 border-border">
-          <CardHeader>
-            <CardTitle>{t.districtBreakdown}</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-6">
-              {districts?.slice(0, 5).map(dist => (
-                <div key={dist.districtId} className="space-y-2">
-                  <div className="flex justify-between text-sm">
-                    <span className="font-semibold">{lang === 'ar' ? dist.districtNameAr : dist.districtName}</span>
-                    <span className="text-muted-foreground">{dist.treesPlanted.toLocaleString()} / {dist.targetTrees.toLocaleString()}</span>
-                  </div>
-                  <Progress value={dist.progressPercent} className="h-2" />
-                  <div className="flex justify-between text-xs text-muted-foreground mt-1">
-                    <span>{dist.progressPercent.toFixed(1)}% {t.progress}</span>
-                    <span>{t.topContributor}: {dist.topContributor || '-'}</span>
-                  </div>
+      <div className="container mx-auto px-6 max-w-6xl -mt-16 relative z-20 space-y-8">
+        {/* Top KPIs */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
+            <Card className="rounded-[2rem] border-none shadow-lg bg-card overflow-hidden">
+              <CardContent className="p-6">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 text-primary">
+                  <Trees className="w-6 h-6" />
                 </div>
-              ))}
-              {districts?.length === 0 && (
-                <div className="text-center py-8 text-muted-foreground border-2 border-dashed border-border rounded-lg">
-                  No district data available.
+                <p className="text-sm font-bold uppercase tracking-wider text-muted-foreground mb-1">{t.totalTrees}</p>
+                <h2 className="font-display text-4xl font-bold text-foreground mb-4">{summary?.totalTrees.toLocaleString() || 0}</h2>
+                <div className="relative pt-4 border-t border-border/50">
+                  <div className="flex justify-between text-xs font-bold mb-2">
+                    <span className="text-primary">{progressPercent.toFixed(1)}%</span>
+                    <span className="text-muted-foreground">{summary?.targetTrees.toLocaleString() || '10M'}</span>
+                  </div>
+                  <Progress value={progressPercent} className="h-1.5" />
                 </div>
-              )}
-            </div>
-          </CardContent>
-        </Card>
+              </CardContent>
+            </Card>
+          </motion.div>
+
+          {[
+            { icon: Users, label: t.citizens, value: summary?.totalCitizens, color: "text-accent", bg: "bg-accent/10" },
+            { icon: Leaf, label: t.approved, value: summary?.approvedSubmissions, color: "text-emerald-500", bg: "bg-emerald-500/10" },
+            { icon: Factory, label: t.co2, value: summary?.co2AbsorbedTons, color: "text-stone-500", bg: "bg-stone-500/10" },
+          ].map((kpi, idx) => (
+            <motion.div key={idx} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + (idx * 0.1) }}>
+              <Card className="rounded-[2rem] border-none shadow-lg bg-card h-full">
+                <CardContent className="p-6 flex flex-col justify-between h-full">
+                  <div>
+                    <div className={`w-12 h-12 rounded-xl ${kpi.bg} flex items-center justify-center mb-4 ${kpi.color}`}>
+                      <kpi.icon className="w-6 h-6" />
+                    </div>
+                    <p className="text-sm font-bold uppercase tracking-wider text-muted-foreground mb-1">{kpi.label}</p>
+                  </div>
+                  <h2 className="font-display text-4xl font-bold text-foreground mt-4">{kpi.value?.toLocaleString() || 0}</h2>
+                </CardContent>
+              </Card>
+            </motion.div>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* Chart */}
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="h-full">
+            <Card className="rounded-[2.5rem] border-none shadow-lg bg-card h-full flex flex-col">
+              <CardHeader className="px-8 pt-8 pb-2">
+                <CardTitle className="font-display text-2xl">{t.quarterlyProgress}</CardTitle>
+              </CardHeader>
+              <CardContent className="p-6 flex-grow min-h-[350px]">
+                <div className="h-[300px] w-full" dir="ltr">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <AreaChart data={areaData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                      <defs>
+                        <linearGradient id="colorTrees" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3}/>
+                          <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0}/>
+                        </linearGradient>
+                      </defs>
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
+                      <XAxis 
+                        dataKey="name" 
+                        axisLine={false} 
+                        tickLine={false} 
+                        tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12, fontWeight: 600 }} 
+                        dy={10}
+                      />
+                      <YAxis 
+                        axisLine={false} 
+                        tickLine={false} 
+                        tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12, fontWeight: 600 }}
+                      />
+                      <Tooltip 
+                        contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 10px 30px -10px rgba(0,0,0,0.1)' }}
+                        itemStyle={{ color: 'hsl(var(--primary))', fontWeight: 'bold' }}
+                      />
+                      <Area type="monotone" dataKey="trees" stroke="hsl(var(--primary))" strokeWidth={3} fillOpacity={1} fill="url(#colorTrees)" />
+                    </AreaChart>
+                  </ResponsiveContainer>
+                </div>
+              </CardContent>
+            </Card>
+          </motion.div>
+
+          {/* District Breakdown */}
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} className="h-full">
+            <Card className="rounded-[2.5rem] border-none shadow-lg bg-card h-full flex flex-col">
+              <CardHeader className="px-8 pt-8 pb-2">
+                <CardTitle className="font-display text-2xl">{t.districtBreakdown}</CardTitle>
+              </CardHeader>
+              <CardContent className="p-8 flex-grow">
+                <div className="space-y-6">
+                  {districts?.slice(0, 5).map((dist, idx) => (
+                    <div key={dist.districtId} className="group">
+                      <div className="flex justify-between items-end mb-2">
+                        <span className="font-bold text-lg">{lang === 'ar' ? dist.districtNameAr : dist.districtName}</span>
+                        <span className="text-sm font-bold text-primary">{dist.treesPlanted.toLocaleString()}</span>
+                      </div>
+                      <div className="relative h-2 bg-muted rounded-full overflow-hidden">
+                        <motion.div 
+                          initial={{ width: 0 }}
+                          whileInView={{ width: `${dist.progressPercent}%` }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 1, delay: idx * 0.1 }}
+                          className="absolute top-0 left-0 h-full bg-primary rounded-full group-hover:bg-accent transition-colors"
+                        />
+                      </div>
+                      <div className="flex justify-between text-xs text-muted-foreground mt-2 font-medium uppercase tracking-wider">
+                        <span>{dist.progressPercent.toFixed(1)}% {t.progress}</span>
+                        <span>{dist.targetTrees.toLocaleString()} Target</span>
+                      </div>
+                    </div>
+                  ))}
+                  {(!districts || districts.length === 0) && (
+                    <div className="text-center py-12 text-muted-foreground">
+                      No district data available yet.
+                    </div>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          </motion.div>
+        </div>
       </div>
     </div>
   );
