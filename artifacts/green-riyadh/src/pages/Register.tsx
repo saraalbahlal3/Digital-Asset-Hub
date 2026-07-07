@@ -15,9 +15,9 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Trees } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { motion } from "framer-motion";
+import { Logo } from "@/components/Logo";
 
 const i18n = {
   en: {
@@ -107,7 +107,7 @@ export default function Register() {
           transition={{ duration: 0.8 }}
           className="relative z-10 text-white max-w-md"
         >
-          <Trees className="w-20 h-20 mb-8 text-accent" />
+          <Logo light className="mb-8" />
           <h1 className="font-display text-5xl font-bold mb-6 leading-tight">Leave a legacy.</h1>
           <p className="text-xl text-white/80 font-light leading-relaxed">Contribute to Vision 2030 by enriching Riyadh's environment. Your actions today shape the city of tomorrow.</p>
         </motion.div>
@@ -128,7 +128,7 @@ export default function Register() {
           className="w-full max-w-lg py-12"
         >
           <div className="mb-8 lg:hidden">
-            <Trees className="w-12 h-12 mb-4 text-primary" />
+            <Logo className="mb-4" />
           </div>
           
           <h2 className="font-display text-4xl font-bold mb-3">{t.title}</h2>
