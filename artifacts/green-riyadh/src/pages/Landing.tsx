@@ -65,18 +65,18 @@ export default function Landing() {
       {/* Hero Section */}
       <section className="relative h-screen w-full flex items-center justify-center overflow-hidden">
         {/* Video Background */}
-        <div className="absolute inset-0 w-full h-full bg-black">
+        <div className="absolute inset-0 w-full h-full bg-primary/90">
           <iframe
             src="https://www.youtube.com/embed/kCmkdwGyLmw?autoplay=1&mute=1&loop=1&playlist=kCmkdwGyLmw&controls=0&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1"
             title="Riyadh Drone 4K"
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120vw] h-[120vh] max-w-none pointer-events-none opacity-80 mix-blend-luminosity"
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120vw] h-[120vh] max-w-none pointer-events-none opacity-60"
             allow="autoplay; encrypted-media"
             allowFullScreen
           />
         </div>
         
-        {/* Premium Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-primary/80 z-10" />
+        {/* Elegant green-tinted overlay — no black */}
+        <div className="absolute inset-0 bg-gradient-to-b from-primary/50 via-primary/30 to-primary/70 z-10" />
 
         <div className="container relative z-20 mx-auto px-6 text-center text-white mt-16">
           <motion.div 
