@@ -15,9 +15,9 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
-import { Trees } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { motion } from "framer-motion";
+import { Logo } from "@/components/Logo";
 
 const i18n = {
   en: {
@@ -95,7 +95,7 @@ export default function Login() {
           transition={{ duration: 0.8 }}
           className="relative z-10 text-white max-w-md"
         >
-          <Trees className="w-20 h-20 mb-8 text-accent" />
+          <Logo light className="mb-8" />
           <h1 className="font-display text-5xl font-bold mb-6 leading-tight">10 Million Trees by 2030.</h1>
           <p className="text-xl text-white/80 font-light leading-relaxed">Join the mission to transform Riyadh into a green oasis. Every tree planted is a step towards a sustainable future.</p>
         </motion.div>
@@ -116,7 +116,7 @@ export default function Login() {
           className="w-full max-w-md"
         >
           <div className="mb-10 lg:hidden">
-            <Trees className="w-12 h-12 mb-4 text-primary" />
+            <Logo className="mb-4" />
           </div>
           
           <h2 className="font-display text-4xl font-bold mb-3">{t.title}</h2>
