@@ -121,13 +121,13 @@ export default function Verify() {
             
             <Tabs value={status} onValueChange={(v) => setStatus(v as ListSubmissionsStatus)} className="w-full md:w-[400px]">
               <TabsList className="grid w-full grid-cols-3 h-14 rounded-2xl bg-white/15 backdrop-blur-md p-1.5 border border-white/20">
-                <TabsTrigger value="pending" className="rounded-xl text-base data-[state=active]:bg-white data-[state=active]:text-primary">
+                <TabsTrigger value="pending" className="rounded-xl text-base text-white/90 data-[state=active]:bg-white data-[state=active]:text-primary">
                   {t.pending}
                 </TabsTrigger>
-                <TabsTrigger value="approved" className="rounded-xl text-base data-[state=active]:bg-emerald-500 data-[state=active]:text-white">
+                <TabsTrigger value="approved" className="rounded-xl text-base text-white/90 data-[state=active]:bg-emerald-500 data-[state=active]:text-white">
                   {t.approved}
                 </TabsTrigger>
-                <TabsTrigger value="rejected" className="rounded-xl text-base data-[state=active]:bg-rose-500 data-[state=active]:text-white">
+                <TabsTrigger value="rejected" className="rounded-xl text-base text-white/90 data-[state=active]:bg-rose-500 data-[state=active]:text-white">
                   {t.rejected}
                 </TabsTrigger>
               </TabsList>

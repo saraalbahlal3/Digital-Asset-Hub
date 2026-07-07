@@ -1,27 +1,58 @@
-import React from 'react';
 import { useAuth } from "@/contexts/AuthContext";
 
-export function Logo({ className = "", light = false }: { className?: string, light?: boolean }) {
+export function Logo({ className = "", light = false }: { className?: string; light?: boolean }) {
   const { lang } = useAuth();
-  
-  const textFill = light ? "#ffffff" : "currentColor";
-  const iconFill = light ? "#ffffff" : "currentColor";
-  
+
+  // Colour tokens
+  const canopyDark   = light ? "#a8d5b5" : "#1a6b35";
+  const canopyMid    = light ? "#c8ecd4" : "#2d9e52";
+  const canopyLight  = light ? "#e4f5ea" : "#56c47a";
+  const trunkColor   = light ? "#d4b896" : "#7a4f2e";
+  const textColor    = light ? "#ffffff" : "#0a3d1f";
+  const subTextColor = light ? "rgba(255,255,255,0.75)" : "#2d7a4e";
+
   return (
-    <div className={`flex items-center gap-3 ${className}`}>
-      <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-        {/* Crescent */}
-        <path d="M50 90C72.0914 90 90 72.0914 90 50C90 47.7816 89.819 45.6056 89.4727 43.4862C88.2435 59.9575 74.4578 73 57.5 73C40.5422 73 26.7565 59.9575 25.5273 43.4862C25.181 45.6056 25 47.7816 25 50C25 72.0914 42.9086 90 65 90C50 90 50 90 50 90Z" fill={iconFill} opacity="0.3"/>
-        {/* Tree Silhouette */}
-        <path d="M50 15L70 65H30L50 15Z" fill={iconFill}/>
+    <div className={`flex items-center gap-2.5 ${className}`}>
+      {/* Natural layered-tree SVG */}
+      <svg
+        width="38"
+        height="42"
+        viewBox="0 0 38 42"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-label="Green Riyadh logo icon"
+      >
+        {/* Bottom canopy layer — widest, darkest */}
+        <ellipse cx="19" cy="30" rx="17" ry="9" fill={canopyDark} />
+
+        {/* Middle canopy layer */}
+        <ellipse cx="19" cy="22" rx="13" ry="8" fill={canopyMid} />
+
+        {/* Top canopy layer — narrowest, lightest */}
+        <ellipse cx="19" cy="14" rx="9" ry="7" fill={canopyLight} />
+
         {/* Trunk */}
-        <path d="M47 65H53V80H47V65Z" fill={iconFill}/>
-        {/* 2030 Micro text */}
-        <text x="50" y="86" fontSize="6" fill={iconFill} opacity="0.7" textAnchor="middle" fontFamily="sans-serif" letterSpacing="1">2030</text>
+        <rect x="16.5" y="35" width="5" height="6" rx="2" fill={trunkColor} />
+
+        {/* Subtle highlight on top canopy */}
+        <ellipse cx="17" cy="11.5" rx="4" ry="2.5" fill="white" opacity="0.18" />
       </svg>
-      <span className="font-display font-semibold text-xl tracking-wide" style={{ color: textFill }}>
-        {lang === 'ar' ? 'الرياض الخضراء' : 'Green Riyadh'}
-      </span>
+
+      {/* Wordmark */}
+      <div className="flex flex-col leading-none">
+        <span
+          className="font-display font-bold tracking-wide"
+          style={{ fontSize: 17, color: textColor, letterSpacing: "0.02em" }}
+        >
+          {lang === "ar" ? "الرياض الخضراء" : "Green Riyadh"}
+        </span>
+        <span
+          className="font-sans font-medium uppercase tracking-widest"
+          style={{ fontSize: 8, color: subTextColor, letterSpacing: "0.18em", marginTop: 2 }}
+        >
+          {lang === "ar" ? "مبادرة خضراء" : "Green Initiative"}
+        </span>
+      </div>
     </div>
   );
 }

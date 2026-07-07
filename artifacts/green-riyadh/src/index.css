@@ -48,31 +48,31 @@
 
 /* LIGHT MODE */
 :root {
-  --background: 0 0% 100%; 
-  --foreground: 145 72% 10%; 
+  --background: 138 28% 96%;       /* very soft green-white, not plain white */
+  --foreground: 145 72% 10%;
 
-  --border: 145 20% 90%;
-  --input: 145 20% 90%;
+  --border: 145 30% 85%;
+  --input: 145 25% 88%;
   --ring: 41 65% 47%;
 
-  --card: 0 0% 100%;
+  --card: 138 22% 98%;             /* cards: barely-there green warmth */
   --card-foreground: 145 72% 10%;
-  --card-border: 145 20% 90%;
+  --card-border: 145 25% 88%;
 
-  --popover: 0 0% 100%;
+  --popover: 138 22% 99%;
   --popover-foreground: 145 72% 10%;
-  --popover-border: 145 20% 90%;
+  --popover-border: 145 25% 88%;
 
-  --primary: 145 72% 14%; /* Deep forest green #0a3d1f */
+  --primary: 145 72% 14%;          /* Deep forest green #0a3d1f */
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 145 20% 96%;
+  --secondary: 145 35% 90%;        /* medium green tint for secondary surfaces */
   --secondary-foreground: 145 72% 14%;
 
-  --muted: 145 20% 96%;
-  --muted-foreground: 145 10% 45%;
+  --muted: 145 28% 92%;            /* green-tinted muted areas */
+  --muted-foreground: 145 18% 40%;
 
-  --accent: 41 65% 47%; /* Warm gold #c8962a */
+  --accent: 41 65% 47%;            /* Warm gold #c8962a */
   --accent-foreground: 0 0% 100%;
 
   --destructive: 0 84% 60%;
