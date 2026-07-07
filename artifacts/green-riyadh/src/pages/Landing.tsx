@@ -8,7 +8,7 @@ import { formatDistanceToNow } from "date-fns";
 import { arSA, enUS } from "date-fns/locale";
 import { motion } from "framer-motion";
 import { Logo } from "@/components/Logo";
-import riyadhVideo from "@/assets/riyadh.mp4";
+import riyadhVideo from "@/assets/riyadh-bg.mp4";
 
 const i18n = {
   en: {
