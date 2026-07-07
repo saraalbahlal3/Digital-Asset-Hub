@@ -2,122 +2,159 @@ import { useId } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 
 /**
- * Saudi date-palm logo inspired by the national heritage mark.
- * 9 sweeping fronds with jagged leaflets, crescent at crown base,
- * crossed garden trowels (planting tools) in gold below.
+ * Saudi date-palm heritage mark — deep forest green.
+ * 9 fronds × 5 leaflet pairs each, prominent crescent, crossed trowels.
  */
 export function Logo({ className = "", light = false }: { className?: string; light?: boolean }) {
   const { lang } = useAuth();
+  const uid    = useId();
+  const maskId = `cm-${uid}`;
 
-  const palmGreen   = light ? "#b8dfc4" : "#1e6b3c";
-  const gold        = light ? "#e8cc7a" : "#c8962a";
-  const cresColor   = light ? "rgba(255,255,255,0.97)" : "#f0f7f2";
-  const textColor   = light ? "#ffffff" : "#0a3d1f";
-  const subColor    = light ? "rgba(255,255,255,0.68)" : "#3a7a50";
+  /* ── Palette ─────────────────────────────────────────── */
+  const palmDark  = light ? "#8fc4a2" : "#0a3d1f";   // deepest frond fill (back layer)
+  const palmMid   = light ? "#b8dfc4" : "#145a2c";   // main frond fill
+  const gold      = light ? "#e8cc7a" : "#c8962a";
+  const cres      = light ? "rgba(255,255,255,0.98)" : "#e8f4ec";
+  const textColor = light ? "#ffffff" : "#0a3d1f";
+  const subColor  = light ? "rgba(255,255,255,0.65)" : "#2d6040";
 
-  // Crown convergence point
-  const cx = 100, cy = 108;
+  /* ── Crown convergence ───────────────────────────────── */
+  const cx = 100, cy = 105;
 
-  // Single frond pointing UPWARD from (0,0) with 3 leaflet pairs per side.
-  // Outer leaflets are more prominent to mimic date palm pinnae.
+  /*
+   * Single palm frond — 5 leaflet pairs, widest at pair 3 (mid-frond).
+   * Points straight UP from (0,0). Length ≈ 80 units.
+   * Pairs get shorter toward the tip, creating the natural tapering silhouette.
+   *
+   *   pair 1 (base) :  x ±16, depth notch  4
+   *   pair 2        :  x ±21, depth notch  5
+   *   pair 3 (mid)  :  x ±23, depth notch  5  ← widest
+   *   pair 4        :  x ±20, depth notch  5
+   *   pair 5 (tip)  :  x ±14, depth notch  4
+   */
   const frond =
     "M0,0 " +
-    "L-5,-9 L-14,-7 L-17,-20 L-12,-24 " +   // base → leaflet 1
-    "L-18,-36 L-13,-40 " +                    // leaflet 2
-    "L-16,-52 L-7,-57 " +                     // leaflet 3
-    "L0,-65 " +                               // tip
-    "L7,-57 L16,-52 " +                       // right leaflet 3
-    "L13,-40 L18,-36 " +                      // right leaflet 2
-    "L12,-24 L17,-20 L14,-7 L5,-9 Z";        // right leaflet 1 → base
+    // ── left side (base → tip) ──────────────────────
+    "L-5,-7 L-14,-5 " +          // slope to first pair
+    "L-16,-15 L-11,-20 " +       // pair 1 tip / notch
+    "L-21,-30 L-14,-35 " +       // pair 2 tip / notch
+    "L-23,-46 L-14,-51 " +       // pair 3 tip / notch  (widest)
+    "L-20,-61 L-12,-66 " +       // pair 4 tip / notch
+    "L-14,-73 L-6,-77 " +        // pair 5 tip / notch
+    "L0,-82 " +                  // frond tip
+    // ── right side (tip → base) ─────────────────────
+    "L6,-77 L14,-73 " +          // pair 5
+    "L12,-66 L20,-61 " +         // pair 4
+    "L14,-51 L23,-46 " +         // pair 3
+    "L14,-35 L21,-30 " +         // pair 2
+    "L11,-20 L16,-15 " +         // pair 1
+    "L14,-5 L5,-7 Z";            // slope → base
 
-  // 9 fronds: outer ones are longer (s > 1) and droop further down
-  const fronds = [
-    { a: -110, s: 1.30 },
-    { a:  -80, s: 1.15 },
-    { a:  -54, s: 1.04 },
-    { a:  -27, s: 0.95 },
-    { a:    0, s: 0.92 },
-    { a:   27, s: 0.95 },
-    { a:   54, s: 1.04 },
-    { a:   80, s: 1.15 },
-    { a:  110, s: 1.30 },
+  /*
+   * 9 fronds. Outer ones are 30 % longer (they droop naturally downward
+   * when rotated past 90 °). Angles measured clockwise from 12 o'clock.
+   */
+  const fronds: { a: number; s: number }[] = [
+    { a: -112, s: 1.30 },   // far-left  (droops down-left)
+    { a:  -82, s: 1.16 },
+    { a:  -56, s: 1.05 },
+    { a:  -28, s: 0.96 },
+    { a:    0, s: 0.92 },   // center (straight up)
+    { a:   28, s: 0.96 },
+    { a:   56, s: 1.05 },
+    { a:   82, s: 1.16 },
+    { a:  112, s: 1.30 },   // far-right (droops down-right)
   ];
 
-  // Crescent moon: outer circle (cx, cy+14) r=14 masked by inner circle (cx, cy+8) r=11
-  // Inner is 6 units above outer → removes upper portion → horns point upward (traditional crescent ☽)
-  const uid = useId();
-  const maskId = `cm-${uid}`;
+  /* ── Crown collar radius (small disc where fronds converge) ─ */
+  const collarR = 8;
+
+  /* ── Crescent geometry ──────────────────────────────────────
+   *  Outer circle: centre (cx, cy+collarR+10), r = 17
+   *  Inner circle (mask): centre (cx, cy+collarR+2), r = 13
+   *  Offset = 8 upward → inner removes top portion → horns face up ☽
+   */
+  const oy = cy + collarR + 10;   // outer circle y-centre
+  const iy = cy + collarR + 2;    // inner (mask) circle y-centre
+
+  /* ── Trunk base (below crescent) ─────────────────────────── */
+  const trunkTop = oy + 17 + 2;   // just below bottom of outer crescent circle
+  const trunkBot = trunkTop + 16;
+
+  /* ── Crossed trowel origin ───────────────────────────────── */
+  const trowelY = trunkBot + 4;
 
   return (
     <div className={`flex items-center gap-2.5 select-none ${className}`}>
       <svg
-        width="56"
-        height="66"
-        viewBox="0 0 200 235"
+        width="58"
+        height="70"
+        viewBox="0 0 200 248"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
       >
         <defs>
-          {/* Crescent mask: white = show, black inner circle = hide */}
           <mask id={maskId}>
-            <rect width="200" height="235" fill="white" />
-            <circle cx={cx} cy={cy + 8} r={11} fill="black" />
+            <rect width="200" height="248" fill="white" />
+            <circle cx={cx} cy={iy} r={13} fill="black" />
           </mask>
         </defs>
 
-        {/* ── PALM FRONDS ── */}
+        {/* ══ PALM FRONDS (back layer — slightly darker) ══ */}
         {fronds.map((f, i) => (
           <path
-            key={i}
+            key={`b${i}`}
             d={frond}
-            fill={palmGreen}
+            fill={palmDark}
+            transform={`translate(${cx},${cy}) rotate(${f.a}) scale(0.96,${f.s * 0.98})`}
+          />
+        ))}
+
+        {/* ══ PALM FRONDS (main fill) ══ */}
+        {fronds.map((f, i) => (
+          <path
+            key={`m${i}`}
+            d={frond}
+            fill={palmMid}
             transform={`translate(${cx},${cy}) rotate(${f.a}) scale(1,${f.s})`}
           />
         ))}
 
-        {/* ── CRESCENT MOON ── */}
-        {/* Outer circle with inner circle masked out → crescent silhouette */}
-        <circle
-          cx={cx}
-          cy={cy + 14}
-          r={14}
-          fill={cresColor}
-          mask={`url(#${maskId})`}
-        />
+        {/* ══ CROWN COLLAR (disc where all fronds meet) ══ */}
+        <circle cx={cx} cy={cy} r={collarR} fill={palmDark} />
 
-        {/* ── TRUNK STUB ── */}
+        {/* ══ CRESCENT MOON ══ */}
+        <circle cx={cx} cy={oy} r={17} fill={cres} mask={`url(#${maskId})`} />
+
+        {/* ══ TRUNK ══ */}
         <path
-          d={`M${cx - 5},${cy + 24} L${cx - 7},${cy + 37} L${cx + 7},${cy + 37} L${cx + 5},${cy + 24}Z`}
-          fill={palmGreen}
+          d={`M${cx - 6},${trunkTop} L${cx - 8},${trunkBot} L${cx + 8},${trunkBot} L${cx + 6},${trunkTop}Z`}
+          fill={palmDark}
         />
 
-        {/* ── CROSSED GARDEN TROWELS (planting tools, gold) ── */}
-        {/* Positioned at the base of the trunk */}
-        <g transform={`translate(${cx},${cy + 40})`}>
-          {/* Left trowel — rotated 34° CW (handle upper-left, blade lower-right) */}
-          <g transform="rotate(34)">
-            {/* Shaft */}
-            <rect x="-2.8" y="-38" width="5.6" height="54" rx="2.4" fill={gold} />
-            {/* Spade / blade */}
-            <ellipse cx="0" cy="21" rx="8.5" ry="10.5" fill={gold} />
-            {/* Pointed tip of blade */}
-            <polygon points="0,33 -5.5,21 5.5,21" fill={gold} />
-            {/* D-handle grip at top */}
-            <rect x="-8" y="-44" width="16" height="7.5" rx="3.8" fill={gold} />
+        {/* ══ CROSSED GARDEN TROWELS (gold) ══ */}
+        <g transform={`translate(${cx},${trowelY})`}>
+          {/* Left trowel — shaft angled 33° from vertical */}
+          <g transform="rotate(33)">
+            <rect x="-3" y="-40" width="6" height="56" rx="2.5" fill={gold} />
+            {/* spade blade */}
+            <ellipse cx="0" cy="22" rx="9" ry="11" fill={gold} />
+            <polygon points="0,35 -6,22 6,22" fill={gold} />
+            {/* D-grip handle */}
+            <rect x="-9" y="-47" width="18" height="9" rx="4.5" fill={gold} />
           </g>
-
-          {/* Right trowel — mirror of left */}
-          <g transform="rotate(-34)">
-            <rect x="-2.8" y="-38" width="5.6" height="54" rx="2.4" fill={gold} />
-            <ellipse cx="0" cy="21" rx="8.5" ry="10.5" fill={gold} />
-            <polygon points="0,33 -5.5,21 5.5,21" fill={gold} />
-            <rect x="-8" y="-44" width="16" height="7.5" rx="3.8" fill={gold} />
+          {/* Right trowel — mirror */}
+          <g transform="rotate(-33)">
+            <rect x="-3" y="-40" width="6" height="56" rx="2.5" fill={gold} />
+            <ellipse cx="0" cy="22" rx="9" ry="11" fill={gold} />
+            <polygon points="0,35 -6,22 6,22" fill={gold} />
+            <rect x="-9" y="-47" width="18" height="9" rx="4.5" fill={gold} />
           </g>
         </g>
       </svg>
 
-      {/* ── WORDMARK ── */}
+      {/* ══ WORDMARK ══ */}
       <div className="flex flex-col leading-none">
         <span
           className="font-display font-bold"
