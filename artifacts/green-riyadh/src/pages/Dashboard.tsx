@@ -101,14 +101,16 @@ export default function Dashboard() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
             <Card className="rounded-3xl border-none shadow-lg overflow-hidden relative bg-card h-full">
               <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -mr-8 -mt-8" />
-              <CardContent className="p-8 relative">
-                <div className="flex justify-between items-start mb-6">
+              <CardContent className="p-8 relative flex flex-col gap-6">
+                <div className="flex justify-between items-start">
                   <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
                     <Trees className="w-7 h-7" />
                   </div>
                 </div>
-                <h2 className="font-display text-5xl font-bold mb-2">{user?.treesPlanted || 0}</h2>
-                <p className="text-muted-foreground font-medium uppercase tracking-wider text-sm">{t.treesPlanted}</p>
+                <div className="flex flex-col gap-1.5">
+                  <h2 className="font-display text-5xl font-bold leading-tight">{user?.treesPlanted || 0}</h2>
+                  <p className="text-muted-foreground font-medium uppercase tracking-wider text-sm leading-snug">{t.treesPlanted}</p>
+                </div>
               </CardContent>
             </Card>
           </motion.div>
@@ -116,17 +118,19 @@ export default function Dashboard() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
             <Card className="rounded-3xl border-none shadow-lg overflow-hidden relative bg-card h-full">
               <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 rounded-bl-full -mr-8 -mt-8" />
-              <CardContent className="p-8 relative">
-                <div className="flex justify-between items-start mb-6">
+              <CardContent className="p-8 relative flex flex-col gap-6">
+                <div className="flex justify-between items-start">
                   <div className="w-14 h-14 rounded-2xl bg-accent/10 flex items-center justify-center text-accent">
                     <Star className="w-7 h-7" />
                   </div>
                 </div>
-                <h2 className="font-display text-5xl font-bold mb-2">{user?.points || 0}</h2>
-                <p className="text-muted-foreground font-medium uppercase tracking-wider text-sm">{t.points}</p>
-                {user && user.points < 100 && (
-                  <p className="text-xs text-muted-foreground/60 mt-2 absolute bottom-8">{t.pointsToNext}</p>
-                )}
+                <div className="flex flex-col gap-1.5">
+                  <h2 className="font-display text-5xl font-bold leading-tight">{user?.points || 0}</h2>
+                  <p className="text-muted-foreground font-medium uppercase tracking-wider text-sm leading-snug">{t.points}</p>
+                  {user && user.points < 100 && (
+                    <p className="text-xs text-muted-foreground/60 leading-snug">{t.pointsToNext}</p>
+                  )}
+                </div>
               </CardContent>
             </Card>
           </motion.div>
@@ -134,16 +138,18 @@ export default function Dashboard() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
             <Card className="rounded-3xl border-none shadow-lg overflow-hidden relative bg-primary text-primary-foreground h-full">
               <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-bl-full -mr-8 -mt-8" />
-              <CardContent className="p-8 relative">
-                <div className="flex justify-between items-start mb-6">
+              <CardContent className="p-8 relative flex flex-col gap-6">
+                <div className="flex justify-between items-start">
                   <div className="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-white">
                     <Crown className="w-7 h-7" />
                   </div>
                 </div>
-                <h2 className="font-display text-5xl font-bold mb-2">
-                  {user?.rank ? `#${user.rank}` : '-'}
-                </h2>
-                <p className="text-white/70 font-medium uppercase tracking-wider text-sm">{t.rank}</p>
+                <div className="flex flex-col gap-1.5">
+                  <h2 className="font-display text-5xl font-bold leading-tight">
+                    {user?.rank ? `#${user.rank}` : '-'}
+                  </h2>
+                  <p className="text-white/70 font-medium uppercase tracking-wider text-sm leading-snug">{t.rank}</p>
+                </div>
               </CardContent>
             </Card>
           </motion.div>
