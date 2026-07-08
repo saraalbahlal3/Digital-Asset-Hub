@@ -84,6 +84,24 @@ export const PARTNERS = [
     rewardEn: "100 SAR Electronics Voucher", rewardAr: "قسيمة إلكترونيات بقيمة 100 ريالاً",
     pointsRequired: 650, code: "XTRA",
   },
+  // Water utility
+  {
+    id: 10, category: "water",
+    name: "National Water Company", nameAr: "المياه الوطنية",
+    descriptionEn: "75 SAR credit applied directly to your next NWC water bill.",
+    descriptionAr: "رصيد 75 ريالاً يُضاف مباشرةً إلى فاتورة المياه الوطنية القادمة.",
+    rewardEn: "75 SAR Bill Credit", rewardAr: "رصيد فاتورة 75 ريالاً",
+    pointsRequired: 350, code: "NWC",
+  },
+  // Hardware / home improvement
+  {
+    id: 11, category: "hardware",
+    name: "SACO", nameAr: "ساكو",
+    descriptionEn: "100 SAR off any purchase at SACO — tools, outdoor, garden, or home improvement.",
+    descriptionAr: "خصم 100 ريالاً على أي مشتريات في ساكو — أدوات، خارجية، حديقة، أو تحسين المنزل.",
+    rewardEn: "100 SAR SACO Voucher", rewardAr: "قسيمة ساكو بقيمة 100 ريالاً",
+    pointsRequired: 500, code: "SACO",
+  },
 ];
 
 /* ── In-memory state (demo) ─────────────────────────────────
