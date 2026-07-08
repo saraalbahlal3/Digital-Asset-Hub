@@ -70,7 +70,7 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-background pb-20">
-      <div className="bg-primary pt-28 pb-24 px-6 relative overflow-hidden">
+      <div className="bg-primary pt-12 pb-24 px-6 relative overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 mix-blend-overlay"></div>
         <div className="container mx-auto max-w-6xl relative z-10">
           <motion.div 

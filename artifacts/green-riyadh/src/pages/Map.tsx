@@ -103,7 +103,7 @@ export default function PlantingMap() {
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-4rem)]">
+    <div className="flex flex-col h-[calc(100vh-var(--navbar-h,96px))]">
       <div className="bg-card border-b border-border p-4 z-10 shadow-sm relative">
         <div className="container mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <div>

@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
-import { Route, Switch, Router as WouterRouter, Redirect } from 'wouter';
+import { Route, Switch, Router as WouterRouter, Redirect, useLocation } from 'wouter';
 import { AuthProvider, useAuth } from '@/contexts/AuthContext';
 import { Navbar } from '@/components/Navbar';
 
@@ -66,10 +66,19 @@ function GuestOnlyRoute({ component: Component }: { component: any }) {
 }
 
 function Router() {
+  const [location] = useLocation();
+  const isHome = location === "/";
+
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
-      <main className="flex-grow">
+      {/*
+        The navbar is fixed. On every page except the full-bleed home hero
+        (which is designed to sit under the transparent navbar), offset the
+        content by the navbar's real measured height (--navbar-h, published
+        by Navbar via ResizeObserver) so nothing ever renders underneath it.
+      */}
+      <main className="flex-grow" style={isHome ? undefined : { paddingTop: "var(--navbar-h, 96px)" }}>
         <Switch>
           <Route path="/" component={Landing} />
           

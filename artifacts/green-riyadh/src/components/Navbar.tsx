@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
@@ -80,15 +80,36 @@ export function Navbar() {
   const transparentAllowed = isHome && !user;
   const lightMode = transparentAllowed && !scrolled;
 
+  const navRef = useRef<HTMLElement | null>(null);
+
+  // Measure the real rendered height (it changes with scroll state, language,
+  // and viewport) and publish it as a CSS var so page content can offset
+  // itself by exactly that amount instead of guessing a fixed padding value.
+  // useLayoutEffect (not useEffect) so this runs before the browser paints,
+  // avoiding a flash of overlap/gap on first load while the fallback value
+  // in App.tsx is still in effect.
+  useLayoutEffect(() => {
+    const el = navRef.current;
+    if (!el) return;
+    const setVar = () => {
+      document.documentElement.style.setProperty("--navbar-h", `${el.offsetHeight}px`);
+    };
+    setVar();
+    const observer = new ResizeObserver(setVar);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [scrolled, lang, user]);
+
   return (
     <motion.nav 
+      ref={navRef}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled || !transparentAllowed
-          ? "bg-background/80 backdrop-blur-xl border-b border-border/50 py-3.5 shadow-sm" 
-          : "bg-transparent py-6"
+          ? "bg-background/80 backdrop-blur-xl border-b border-border/50 py-3 shadow-sm" 
+          : "bg-transparent py-5"
       }`}
     >
       <div className="container mx-auto px-6 flex items-center justify-between">

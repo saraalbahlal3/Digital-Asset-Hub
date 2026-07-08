@@ -87,8 +87,8 @@ export function Logo({ className = "", light = false }: { className?: string; li
   return (
     <div className={`flex items-center gap-2.5 select-none ${className}`}>
       <svg
-        width="66"
-        height="80"
+        width="60"
+        height="73"
         viewBox="0 0 200 248"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
