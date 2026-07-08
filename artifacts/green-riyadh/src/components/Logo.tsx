@@ -87,8 +87,8 @@ export function Logo({ className = "", light = false }: { className?: string; li
   return (
     <div className={`flex items-center gap-2.5 select-none ${className}`}>
       <svg
-        width="58"
-        height="70"
+        width="66"
+        height="80"
         viewBox="0 0 200 248"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -158,13 +158,13 @@ export function Logo({ className = "", light = false }: { className?: string; li
       <div className="flex flex-col leading-none">
         <span
           className="font-display font-bold"
-          style={{ fontSize: 17, color: textColor, letterSpacing: "0.02em" }}
+          style={{ fontSize: 19, color: textColor, letterSpacing: "0.02em" }}
         >
           {lang === "ar" ? "الرياض الخضراء" : "Green Riyadh"}
         </span>
         <span
           className="font-sans font-medium uppercase"
-          style={{ fontSize: 7.5, color: subColor, letterSpacing: "0.2em", marginTop: 2 }}
+          style={{ fontSize: 8.5, color: subColor, letterSpacing: "0.2em", marginTop: 2 }}
         >
           {lang === "ar" ? "مبادرة خضراء" : "Green Initiative"}
         </span>

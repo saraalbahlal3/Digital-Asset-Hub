@@ -87,8 +87,8 @@ export function Navbar() {
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled || !transparentAllowed
-          ? "bg-background/80 backdrop-blur-xl border-b border-border/50 py-3 shadow-sm" 
-          : "bg-transparent py-5"
+          ? "bg-background/80 backdrop-blur-xl border-b border-border/50 py-3.5 shadow-sm" 
+          : "bg-transparent py-6"
       }`}
     >
       <div className="container mx-auto px-6 flex items-center justify-between">
@@ -99,7 +99,7 @@ export function Navbar() {
             </div>
           </Link>
           
-          <div className="hidden md:flex items-center gap-2">
+          <div className="hidden md:flex items-center gap-7 lg:gap-8">
             {navLinks.map((link) => {
               const Icon = link.icon;
               const isActive = location.startsWith(link.href);
@@ -108,15 +108,15 @@ export function Navbar() {
                   <Button 
                     variant="ghost" 
                     size="sm" 
-                    className={`gap-2 rounded-full transition-all duration-300 ${
+                    className={`gap-2 px-3 rounded-full text-[17px] font-semibold transition-all duration-300 ${
                       isActive 
-                        ? "bg-primary/10 text-primary font-medium" 
+                        ? "bg-primary/10 text-primary" 
                         : lightMode 
-                          ? "text-white/90 hover:text-white hover:bg-white/20" 
-                          : "text-foreground/70 hover:text-foreground hover:bg-primary/5"
+                          ? "text-white hover:text-white hover:bg-white/20" 
+                          : "text-foreground/80 hover:text-foreground hover:bg-primary/5"
                     }`}
                   >
-                    <Icon className="w-4 h-4" />
+                    <Icon className="w-[22px] h-[22px]" />
                     <span>{link.label}</span>
                   </Button>
                 </Link>
@@ -125,60 +125,60 @@ export function Navbar() {
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-4">
           <Button 
             variant="ghost" 
             size="sm" 
             onClick={toggleLang} 
-            className={`font-semibold rounded-full w-10 h-10 p-0 ${lightMode ? "text-white hover:bg-white/20" : ""}`}
+            className={`font-semibold text-[17px] rounded-full w-11 h-11 p-0 ${lightMode ? "text-white hover:bg-white/20" : "text-foreground/80 hover:text-foreground"}`}
           >
             {t.toggleLang}
           </Button>
           
           {user ? (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3">
               {user.role === 'admin' && (
                 <Link href="/admin">
-                  <Button variant="ghost" size="sm" className={`gap-2 rounded-full ${lightMode ? "text-white hover:bg-white/20" : ""}`}>
-                    <Settings className="w-4 h-4" />
+                  <Button variant="ghost" size="sm" className={`gap-2 px-3 rounded-full text-[17px] font-semibold ${lightMode ? "text-white hover:bg-white/20" : "text-foreground/80 hover:text-foreground"}`}>
+                    <Settings className="w-[22px] h-[22px]" />
                     <span className="hidden sm:inline">{t.admin}</span>
                   </Button>
                 </Link>
               )}
               {user.role === 'verifier' && (
                 <Link href="/verify">
-                  <Button variant="ghost" size="sm" className={`gap-2 rounded-full ${lightMode ? "text-white hover:bg-white/20" : ""}`}>
-                    <CheckCircle className="w-4 h-4" />
+                  <Button variant="ghost" size="sm" className={`gap-2 px-3 rounded-full text-[17px] font-semibold ${lightMode ? "text-white hover:bg-white/20" : "text-foreground/80 hover:text-foreground"}`}>
+                    <CheckCircle className="w-[22px] h-[22px]" />
                     <span className="hidden sm:inline">{t.verify}</span>
                   </Button>
                 </Link>
               )}
               {user.role === 'citizen' && (
                 <Link href="/dashboard">
-                  <Button variant="ghost" size="sm" className={`gap-2 rounded-full ${lightMode ? "text-white hover:bg-white/20" : ""}`}>
-                    <LayoutDashboard className="w-4 h-4" />
+                  <Button variant="ghost" size="sm" className={`gap-2 px-3 rounded-full text-[17px] font-semibold ${lightMode ? "text-white hover:bg-white/20" : "text-foreground/80 hover:text-foreground"}`}>
+                    <LayoutDashboard className="w-[22px] h-[22px]" />
                     <span className="hidden sm:inline">{t.dashboard}</span>
                   </Button>
                 </Link>
               )}
-              <div className="w-px h-6 bg-border/50 mx-1"></div>
+              <div className="w-px h-7 bg-border/50 mx-1"></div>
               <Button 
                 variant="ghost" 
                 size="icon" 
                 onClick={handleLogout} 
                 title={t.logout}
-                className={`rounded-full ${lightMode ? "text-white hover:bg-white/20" : ""}`}
+                className={`rounded-full w-11 h-11 ${lightMode ? "text-white hover:bg-white/20" : "text-foreground/80 hover:text-foreground"}`}
               >
-                <LogOut className="w-4 h-4" />
+                <LogOut className="w-[22px] h-[22px]" />
               </Button>
             </div>
           ) : (
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-4">
               <Link href="/login">
-                <Button variant="ghost" className={`rounded-full ${lightMode ? "text-white hover:bg-white/20" : ""}`}>{t.login}</Button>
+                <Button variant="ghost" className={`rounded-full text-[17px] font-semibold px-4 ${lightMode ? "text-white hover:bg-white/20" : "text-foreground/80 hover:text-foreground"}`}>{t.login}</Button>
               </Link>
               <Link href="/register">
-                <Button className="rounded-full shadow-gold hover:shadow-lg transition-all duration-300 bg-accent text-accent-foreground hover:bg-accent/90">{t.register}</Button>
+                <Button className="rounded-full text-[17px] font-semibold px-5 shadow-gold hover:shadow-lg transition-all duration-300 bg-accent text-accent-foreground hover:bg-accent/90">{t.register}</Button>
               </Link>
             </div>
           )}
