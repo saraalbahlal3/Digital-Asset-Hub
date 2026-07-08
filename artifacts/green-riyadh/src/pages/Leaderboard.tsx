@@ -116,7 +116,7 @@ export default function Leaderboard() {
 
           {/* Podium Visualization */}
           {podiumOrder.length > 0 && (
-            <div className="flex justify-center items-end h-80 mb-16 gap-2 md:gap-6 border-b border-border/50 pb-8 px-4 overflow-hidden">
+            <div className="flex justify-center items-end min-h-[26rem] sm:min-h-[28rem] mb-16 gap-2 md:gap-6 border-b border-border/50 pb-8 pt-10 px-4 overflow-x-hidden">
               {podiumOrder.map((entry, idx) => {
                 const isCenter = entry.position === 'center';
                 const height = isCenter ? 'h-48' : entry.position === 'left' ? 'h-36' : 'h-28';
@@ -129,11 +129,11 @@ export default function Leaderboard() {
                     initial={{ opacity: 0, y: 100 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay, type: "spring", bounce: 0.4 }}
-                    className="flex flex-col items-center w-28 md:w-40 relative"
+                    className="flex flex-col items-center w-28 md:w-40 relative z-10"
                   >
-                    {isCenter && <Crown className="w-8 h-8 text-accent mb-2 drop-shadow-md animate-bounce" />}
+                    {isCenter && <Crown className="w-8 h-8 text-accent mb-2 shrink-0 drop-shadow-md animate-bounce relative z-20" />}
                     <Avatar className={cn(
-                      "mb-4 shadow-xl border-4 transition-transform hover:scale-110",
+                      "mb-4 shrink-0 shadow-xl border-4 transition-transform hover:scale-110 relative z-20",
                       isCenter ? "w-24 h-24 border-accent" : "w-20 h-20 border-border"
                     )}>
                       <AvatarImage src={entry.avatarUrl || ''} />
@@ -142,16 +142,16 @@ export default function Leaderboard() {
                       </AvatarFallback>
                     </Avatar>
                     
-                    <div className="text-center mb-4 truncate w-full px-2">
-                      <div className="font-bold text-sm md:text-base truncate">
+                    <div className="text-center mb-4 w-full px-2 relative z-20">
+                      <div className="font-bold text-sm md:text-base leading-snug break-words">
                         {lang === 'ar' ? entry.nameAr : entry.name}
                       </div>
-                      <div className="text-xs text-primary font-semibold">
+                      <div className="text-xs text-primary font-semibold mt-0.5">
                         {entry.points} pts
                       </div>
                     </div>
 
-                    <div className={cn("w-full rounded-t-xl bg-gradient-to-t border-t border-x border-white/20 shadow-inner flex justify-center pt-4", 
+                    <div className={cn("w-full rounded-t-xl bg-gradient-to-t border-t border-x border-white/20 shadow-inner flex justify-center pt-4 shrink-0 relative z-0", 
                       height,
                       isCenter ? "from-accent/20 to-accent/40" : entry.position === 'left' ? "from-slate-200/50 to-slate-300/80" : "from-amber-200/30 to-amber-300/50"
                     )}>
