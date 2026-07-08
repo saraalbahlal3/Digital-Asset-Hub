@@ -116,7 +116,7 @@ export default function SubmitTree() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center p-6 bg-muted/20 pb-20">
+    <div className="min-h-[calc(100vh-var(--navbar-h,96px))] flex items-center justify-center p-6 bg-muted/20 pb-20">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-2xl">
         <Card className="rounded-[2rem] border-none shadow-2xl bg-card overflow-hidden">
           <div className="bg-primary p-10 text-white relative">

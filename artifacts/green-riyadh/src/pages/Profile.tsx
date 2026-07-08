@@ -107,7 +107,7 @@ export default function Profile() {
   const watchAvatarUrl = form.watch("avatarUrl");
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-background pb-20 pt-28">
+    <div className="min-h-[calc(100vh-var(--navbar-h,96px))] bg-background pb-20 pt-10">
       <div className="container mx-auto px-6 max-w-4xl">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-4 mb-10">
           <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
