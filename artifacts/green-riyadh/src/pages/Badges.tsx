@@ -2,6 +2,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useListBadges, useGetUserBadges } from "@workspace/api-client-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Medal, Lock, Trees, Star } from "lucide-react";
+import { BadgeMark } from "@/components/BadgeMark";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 
@@ -90,13 +91,8 @@ export default function Badges() {
                   )}
 
                   <CardContent className="p-8 flex flex-col items-center text-center flex-grow relative z-10">
-                    <div className="w-24 h-24 mb-6 relative">
-                      {earned && <div className="absolute inset-0 bg-accent/20 rounded-full blur-2xl"></div>}
-                      <img 
-                        src={badge.iconUrl} 
-                        alt={badge.name} 
-                        className={cn("w-full h-full object-contain relative z-10 transition-transform duration-700", earned ? "scale-110 drop-shadow-lg" : "grayscale opacity-50")} 
-                      />
+                    <div className="mb-6">
+                      <BadgeMark earned={earned} grade={badge.id} size={96} />
                     </div>
                     
                     <h3 className={cn("font-display text-2xl font-bold mb-2", earned ? "text-foreground" : "text-muted-foreground")}>
