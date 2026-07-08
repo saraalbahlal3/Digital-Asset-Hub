@@ -105,7 +105,7 @@ export default function Verify() {
 
   return (
     <div className="min-h-screen bg-background pb-20">
-      <div className="bg-primary pt-12 pb-24 px-6 relative overflow-hidden border-b border-primary/20">
+      <div className="bg-primary pt-28 pb-24 px-6 relative overflow-hidden border-b border-primary/20">
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 mix-blend-overlay"></div>
         <div className="container mx-auto max-w-5xl relative z-10">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
