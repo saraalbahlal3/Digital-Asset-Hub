@@ -93,6 +93,15 @@ export const PARTNERS = [
     rewardEn: "75 SAR Bill Credit", rewardAr: "رصيد فاتورة 75 ريالاً",
     pointsRequired: 350, code: "NWC",
   },
+  // Entertainment / retail
+  {
+    id: 12, category: "books",
+    name: "Virgin Megastore", nameAr: "فيرجن ميغاستور",
+    descriptionEn: "150 SAR off entertainment, music, tech accessories, or books at Virgin Megastore.",
+    descriptionAr: "خصم 150 ريالاً على الترفيه والموسيقى والإكسسوارات التقنية أو الكتب في فيرجن ميغاستور.",
+    rewardEn: "150 SAR Virgin Megastore Voucher", rewardAr: "قسيمة فيرجن ميغاستور بقيمة 150 ريالاً",
+    pointsRequired: 800, code: "VGN",
+  },
   // Hardware / home improvement
   {
     id: 11, category: "hardware",
