@@ -11,6 +11,7 @@ type Language = 'en' | 'ar';
 
 interface AuthContextType {
   user: User | null;
+  token: string | null;
   isLoading: boolean;
   login: (token: string, user: User) => void;
   logout: () => void;
@@ -22,6 +23,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
+  const [token, setToken] = useState<string | null>(() => localStorage.getItem('token'));
   const [lang, setLangState] = useState<Language>('en');
   const [isInitializing, setIsInitializing] = useState(true);
   const queryClient = useQueryClient();
@@ -59,8 +61,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [data, isLoading, error]);
 
-  const login = (token: string, newUser: User) => {
-    localStorage.setItem('token', token);
+  const login = (tok: string, newUser: User) => {
+    localStorage.setItem('token', tok);
+    setToken(tok);
     setUser(newUser);
     if (newUser.language) {
       setLang(newUser.language);
@@ -71,6 +74,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logoutAction = () => {
     localStorage.removeItem('token');
+    setToken(null);
     setUser(null);
     // Don't replace the getter — it already reads from localStorage dynamically,
     // so removing the item is sufficient. Replacing with () => null would break
@@ -79,7 +83,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, isLoading: isInitializing || isLoading, login, logout: logoutAction, lang, setLang }}>
+    <AuthContext.Provider value={{ user, token, isLoading: isInitializing || isLoading, login, logout: logoutAction, lang, setLang }}>
       {children}
     </AuthContext.Provider>
   );

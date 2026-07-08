@@ -16,6 +16,7 @@ import SubmitTree from '@/pages/SubmitTree';
 import Leaderboard from '@/pages/Leaderboard';
 import Analytics from '@/pages/Analytics';
 import Badges from '@/pages/Badges';
+import Rewards from '@/pages/Rewards';
 import Profile from '@/pages/Profile';
 import Admin from '@/pages/Admin';
 import Verify from '@/pages/Verify';
@@ -84,6 +85,7 @@ function Router() {
           <Route path="/leaderboard" component={Leaderboard} />
           <Route path="/analytics" component={Analytics} />
           <Route path="/badges" component={Badges} />
+          <Route path="/rewards" component={Rewards} />
 
           {/* Protected Routes */}
           <Route path="/dashboard">
