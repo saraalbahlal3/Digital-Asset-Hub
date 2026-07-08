@@ -77,7 +77,8 @@ export function Navbar() {
   ];
 
   const isHome = location === "/";
-  const lightMode = isHome && !scrolled;
+  const transparentAllowed = isHome && !user;
+  const lightMode = transparentAllowed && !scrolled;
 
   return (
     <motion.nav 
@@ -85,7 +86,7 @@ export function Navbar() {
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled 
+        scrolled || !transparentAllowed
           ? "bg-background/80 backdrop-blur-xl border-b border-border/50 py-3 shadow-sm" 
           : "bg-transparent py-5"
       }`}
