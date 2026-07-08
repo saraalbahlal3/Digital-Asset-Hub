@@ -3,7 +3,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
-import { Gift, Unplug, PlugZap, Copy, Check, Star, ShoppingCart, Droplets, Zap, BookOpen, X, AlertCircle } from "lucide-react";
+import { Gift, Unplug, PlugZap, Copy, Check, Star, ShoppingCart, Droplets, Zap, BookOpen, X, AlertCircle, Hammer } from "lucide-react";
 import React from "react";
 import { cn } from "@/lib/utils";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -64,7 +64,7 @@ const i18n = {
   },
 };
 
-type Category = "supermarket" | "water" | "electricity" | "books";
+type Category = "supermarket" | "water" | "electricity" | "books" | "hardware";
 
 interface Partner {
   id: number;
@@ -101,6 +101,7 @@ const CATEGORIES: { key: "all" | Category; icon: React.ElementType; labelEn: str
   { key: "water",       icon: Droplets,      labelEn: "Water",        labelAr: "المياه" },
   { key: "electricity", icon: Zap,           labelEn: "Electricity",  labelAr: "الكهرباء" },
   { key: "books",       icon: BookOpen,      labelEn: "Bookstores",   labelAr: "المكتبات" },
+  { key: "hardware",    icon: Hammer,        labelEn: "Hardware",     labelAr: "الأدوات والمنزل" },
 ];
 
 const CATEGORY_COLORS: Record<Category, string> = {
@@ -108,6 +109,7 @@ const CATEGORY_COLORS: Record<Category, string> = {
   water:       "text-blue-500  bg-blue-50",
   electricity: "text-yellow-500 bg-yellow-50",
   books:       "text-purple-500 bg-purple-50",
+  hardware:    "text-stone-600  bg-stone-100",
 };
 
 const CATEGORY_LABELS_AR: Record<Category, string> = {
@@ -115,6 +117,7 @@ const CATEGORY_LABELS_AR: Record<Category, string> = {
   water:       "المياه",
   electricity: "الكهرباء",
   books:       "المكتبات",
+  hardware:    "الأدوات والمنزل",
 };
 
 /* ── API helpers ────────────────────────────────────────── */
