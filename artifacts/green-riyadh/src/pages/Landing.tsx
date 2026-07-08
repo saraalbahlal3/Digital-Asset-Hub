@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { useGetAnalyticsSummary, useListSubmissions } from "@workspace/api-client-react";
 import { Progress } from "@/components/ui/progress";
-import { Trees, Target, Users, ArrowRight, ChevronDown, Leaf, Globe2 } from "lucide-react";
+import { Trees, Target, Users, ArrowRight, ChevronDown, Leaf, Globe2, Sprout, ShieldCheck, MapPin, Camera, Award, BarChart3, Trophy, BadgeCheck } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { arSA, enUS } from "date-fns/locale";
 import { motion } from "framer-motion";
@@ -23,6 +23,27 @@ const i18n = {
     recentActivity: "Recent Activity",
     plantedIn: "planted a tree in",
     ago: "ago",
+    valuesTitle: "Our Values",
+    valuesSub: "The principles that guide every tree we plant.",
+    values: [
+      { title: "Environmental Stewardship", desc: "We protect and restore Riyadh's ecosystem for future generations, treating every tree as a long-term commitment to the land." },
+      { title: "Community Action", desc: "Change is driven by citizens. Every resident of Riyadh has a role to play and a legacy to leave in our city's green future." },
+      { title: "Vision 2030 Alignment", desc: "Green Riyadh is a pillar of Saudi Arabia's national transformation plan — building a liveable, sustainable capital for all." },
+      { title: "Radical Transparency", desc: "Every submission is photo-verified and geotagged. Our live map and open data ensure accountability from seed to canopy." },
+    ],
+    servicesTitle: "Our Services",
+    servicesSub: "Everything you need to plant, track, and celebrate your impact.",
+    services: [
+      { title: "Tree Submission", desc: "Submit a planting with a photo and GPS location. Our verifiers review and approve within 48 hours." },
+      { title: "Live Impact Map", desc: "See every verified tree across all 12 Riyadh districts in real time — watch the city turn green." },
+      { title: "Achievement Badges", desc: "Earn recognition as you hit milestones. Unlock badges from Seedling to Desert Guardian." },
+      { title: "Analytics Dashboard", desc: "Track district-by-district progress, quarterly trends, and your personal contribution stats." },
+      { title: "Community Leaderboard", desc: "Compete with fellow citizens, celebrate top planters, and inspire others to join the movement." },
+      { title: "Expert Verification", desc: "Trained verifiers validate every submission to ensure our data is accurate and our impact is real." },
+    ],
+    ctaTitle: "Ready to plant your first tree?",
+    ctaSub: "Join thousands of Riyadh citizens already making a difference.",
+    ctaBtn: "Get Started",
   },
   ar: {
     heroTitle: "١٠ ملايين شجرة بحلول ٢٠٣٠",
@@ -36,6 +57,27 @@ const i18n = {
     recentActivity: "النشاط الأخير",
     plantedIn: "زرع شجرة في",
     ago: "مضت",
+    valuesTitle: "قيمنا",
+    valuesSub: "المبادئ التي تقود كل شجرة نزرعها.",
+    values: [
+      { title: "الإشراف البيئي", desc: "نحمي النظام البيئي في الرياض ونستعيده للأجيال القادمة، معاملين كل شجرة كالتزام طويل الأمد بالأرض." },
+      { title: "العمل المجتمعي", desc: "التغيير يقوده المواطنون. لكل ساكن في الرياض دور يؤديه وإرث يتركه في المستقبل الأخضر لمدينتنا." },
+      { title: "التوافق مع رؤية 2030", desc: "الرياض الخضراء ركيزة أساسية في خطة التحول الوطنية للمملكة العربية السعودية، نحو عاصمة صالحة للعيش ومستدامة." },
+      { title: "الشفافية الكاملة", desc: "كل مشاركة موثقة بالصور ومحددة الموقع الجغرافي. خريطتنا المباشرة وبياناتنا المفتوحة تضمن المساءلة من البذرة حتى النضج." },
+    ],
+    servicesTitle: "خدماتنا",
+    servicesSub: "كل ما تحتاجه لزراعة الأشجار وتتبع أثرك والاحتفاء به.",
+    services: [
+      { title: "تقديم الأشجار", desc: "أرسل مشاركتك بصورة وموقع جغرافي. يراجع المحققون لدينا ويوافقون خلال 48 ساعة." },
+      { title: "خريطة الأثر المباشرة", desc: "شاهد كل شجرة موثقة في جميع الأحياء الـ12 في الرياض بشكل فوري — راقب المدينة تتحول إلى اللون الأخضر." },
+      { title: "شارات الإنجازات", desc: "احصل على تقدير عند بلوغ المعالم. افتح الشارات من مرحلة البادرة حتى حارس الصحراء." },
+      { title: "لوحة التحليلات", desc: "تتبع تقدم كل حي، والاتجاهات الفصلية، وإحصائيات مساهمتك الشخصية." },
+      { title: "لوحة المتصدرين", desc: "تنافس مع المواطنين الآخرين، واحتفل بالمزارعين المتميزين، وألهم الآخرين للانضمام." },
+      { title: "التحقق من الخبراء", desc: "يتحقق المحققون المدربون من كل مشاركة لضمان دقة بياناتنا وحقيقة أثرنا." },
+    ],
+    ctaTitle: "هل أنت مستعد لزراعة أول شجرة؟",
+    ctaSub: "انضم إلى آلاف مواطني الرياض الذين يُحدثون فرقاً بالفعل.",
+    ctaBtn: "ابدأ الآن",
   }
 };
 
@@ -258,6 +300,136 @@ export default function Landing() {
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ── VALUES ──────────────────────────────────────────────── */}
+      <section className="py-28 px-6 bg-background">
+        <div className="container mx-auto max-w-6xl">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.7 }}
+            className="text-center mb-16"
+          >
+            <span className="inline-block text-xs font-semibold uppercase tracking-[0.25em] text-accent mb-4">
+              {lang === "ar" ? "ما نؤمن به" : "What We Stand For"}
+            </span>
+            <h2 className="font-display text-4xl md:text-5xl font-bold text-primary mb-4">{t.valuesTitle}</h2>
+            <p className="text-muted-foreground text-lg max-w-xl mx-auto">{t.valuesSub}</p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+            {([
+              { icon: Sprout,      color: "bg-primary/10 text-primary" },
+              { icon: Users,       color: "bg-accent/15 text-accent" },
+              { icon: Target,      color: "bg-primary/10 text-primary" },
+              { icon: ShieldCheck, color: "bg-accent/15 text-accent" },
+            ] as const).map(({ icon: Icon, color }, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: idx * 0.12 }}
+                className="flex gap-6 bg-card border border-border/50 rounded-3xl p-8 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 group"
+              >
+                <div className={`shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center ${color} group-hover:scale-110 transition-transform duration-300`}>
+                  <Icon className="w-7 h-7" />
+                </div>
+                <div>
+                  <h3 className="font-display text-xl font-bold text-foreground mb-2">{t.values[idx].title}</h3>
+                  <p className="text-muted-foreground leading-relaxed">{t.values[idx].desc}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── SERVICES ────────────────────────────────────────────── */}
+      <section className="py-28 px-6 bg-primary relative overflow-hidden">
+        {/* decorative blobs */}
+        <div className="absolute -top-40 -left-40 w-[500px] h-[500px] rounded-full bg-white/5 pointer-events-none" />
+        <div className="absolute -bottom-32 -right-32 w-[400px] h-[400px] rounded-full bg-accent/10 pointer-events-none" />
+
+        <div className="container mx-auto max-w-6xl relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.7 }}
+            className="text-center mb-16"
+          >
+            <span className="inline-block text-xs font-semibold uppercase tracking-[0.25em] text-accent mb-4">
+              {lang === "ar" ? "ما نقدمه" : "What We Offer"}
+            </span>
+            <h2 className="font-display text-4xl md:text-5xl font-bold text-white mb-4">{t.servicesTitle}</h2>
+            <p className="text-white/70 text-lg max-w-xl mx-auto">{t.servicesSub}</p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {([
+              { icon: Camera,    href: "/submit"      },
+              { icon: MapPin,    href: "/map"         },
+              { icon: Award,     href: "/badges"      },
+              { icon: BarChart3, href: "/analytics"   },
+              { icon: Trophy,    href: "/leaderboard" },
+              { icon: BadgeCheck,href: "/verify"      },
+            ] as const).map(({ icon: Icon, href }, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.55, delay: idx * 0.08 }}
+              >
+                <Link href={href}>
+                  <div className="group h-full bg-white/8 hover:bg-white/14 border border-white/10 hover:border-accent/50 rounded-3xl p-7 cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+                    <div className="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+                      <Icon className="w-6 h-6 text-accent" />
+                    </div>
+                    <h3 className="font-display text-lg font-bold text-white mb-2">{t.services[idx].title}</h3>
+                    <p className="text-white/65 text-sm leading-relaxed">{t.services[idx].desc}</p>
+                    <div className="mt-5 flex items-center gap-1 text-accent text-sm font-semibold opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                      {lang === "ar" ? "اكتشف" : "Explore"} <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
+                    </div>
+                  </div>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── CLOSING CTA ─────────────────────────────────────────── */}
+      <section className="py-28 px-6 bg-background">
+        <div className="container mx-auto max-w-3xl text-center">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="bg-gradient-to-br from-primary/8 via-background to-accent/8 border border-border/60 rounded-[2.5rem] p-14 shadow-lg"
+          >
+            <Leaf className="w-14 h-14 text-primary mx-auto mb-6 opacity-80" />
+            <h2 className="font-display text-4xl md:text-5xl font-bold text-primary mb-4 leading-tight">{t.ctaTitle}</h2>
+            <p className="text-muted-foreground text-lg mb-10 max-w-md mx-auto">{t.ctaSub}</p>
+            {!user ? (
+              <Link href="/register">
+                <Button size="lg" className="rounded-full bg-primary text-white hover:bg-primary/90 shadow-gold text-lg px-12 h-14">
+                  {t.ctaBtn} <ArrowRight className="ml-2 w-5 h-5 rtl:rotate-180 rtl:ml-0 rtl:mr-2" />
+                </Button>
+              </Link>
+            ) : (
+              <Link href="/submit">
+                <Button size="lg" className="rounded-full bg-primary text-white hover:bg-primary/90 shadow-gold text-lg px-12 h-14">
+                  {t.ctaBtn} <ArrowRight className="ml-2 w-5 h-5 rtl:rotate-180 rtl:ml-0 rtl:mr-2" />
+                </Button>
+              </Link>
+            )}
+          </motion.div>
         </div>
       </section>
     </div>
