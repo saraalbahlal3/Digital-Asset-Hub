@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
-import { LogOut, Map, LayoutDashboard, Settings, CheckCircle, BarChart3, Medal, Crown } from "lucide-react";
+import { LogOut, Map, LayoutDashboard, Settings, CheckCircle, BarChart3, Medal, Crown, Gift } from "lucide-react";
 import { useLogout } from "@workspace/api-client-react";
 import { Logo } from "./Logo";
 import { motion, AnimatePresence } from "framer-motion";
@@ -15,6 +15,7 @@ const i18n = {
     leaderboard: "Leaderboard",
     analytics: "Impact",
     badges: "Badges",
+    rewards: "Rewards",
     profile: "Profile",
     admin: "Admin",
     verify: "Verify",
@@ -30,6 +31,7 @@ const i18n = {
     leaderboard: "المتصدرين",
     analytics: "التأثير",
     badges: "الأوسمة",
+    rewards: "المكافآت",
     profile: "الملف الشخصي",
     admin: "الإدارة",
     verify: "التحقق",
@@ -70,7 +72,8 @@ export function Navbar() {
     { href: "/map", label: t.map, icon: Map },
     { href: "/leaderboard", label: t.leaderboard, icon: Crown },
     { href: "/analytics", label: t.analytics, icon: BarChart3 },
-    { href: "/badges", label: t.badges, icon: Medal },
+    { href: "/badges",  label: t.badges,  icon: Medal },
+    { href: "/rewards", label: t.rewards, icon: Gift  },
   ];
 
   const isHome = location === "/";
