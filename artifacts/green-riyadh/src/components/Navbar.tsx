@@ -129,7 +129,7 @@ export function Navbar() {
                   <Button 
                     variant="ghost" 
                     size="sm" 
-                    className={`gap-2 px-3 rounded-full text-[17px] font-semibold transition-all duration-300 ${
+                    className={`gap-2 px-3 rounded-full text-[18px] font-semibold transition-all duration-300 ${
                       isActive 
                         ? "bg-primary/10 text-primary" 
                         : lightMode 
