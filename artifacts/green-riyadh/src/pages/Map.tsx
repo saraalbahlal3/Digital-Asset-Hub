@@ -10,32 +10,34 @@ import 'leaflet/dist/leaflet.css';
 import { Navigation, Trees, MapPin } from "lucide-react";
 import { Link } from "wouter";
 
-// Fix default marker icon
-import icon from 'leaflet/dist/images/marker-icon.png';
-import iconShadow from 'leaflet/dist/images/marker-shadow.png';
-import iconRetina from 'leaflet/dist/images/marker-icon-2x.png';
-
-let DefaultIcon = L.icon({
-    iconUrl: icon,
-    shadowUrl: iconShadow,
-    iconRetinaUrl: iconRetina,
-    iconSize: [25, 41],
-    iconAnchor: [12, 41],
-    popupAnchor: [1, -34],
-    shadowSize: [41, 41]
+// Tree SVG marker — inline divIcon, no external images needed
+const treeIcon = L.divIcon({
+  className: "",   // suppress Leaflet's default white-box class
+  iconSize:   [36, 44],
+  iconAnchor: [18, 44],   // bottom-centre of trunk
+  popupAnchor:[0, -46],
+  html: `
+    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="44" viewBox="0 0 36 44" fill="none">
+      <!-- ground shadow -->
+      <ellipse cx="18" cy="42.5" rx="8" ry="2.5" fill="rgba(0,0,0,0.18)"/>
+      <!-- trunk -->
+      <rect x="14.5" y="29" width="7" height="12" rx="2.5" fill="#0a3d1f"/>
+      <!-- outer canopy (back layer) -->
+      <circle cx="18" cy="20" r="13" fill="#0a3d1f"/>
+      <!-- mid canopy left -->
+      <circle cx="10" cy="24" r="9"  fill="#145a2c"/>
+      <!-- mid canopy right -->
+      <circle cx="26" cy="24" r="9"  fill="#145a2c"/>
+      <!-- upper canopy -->
+      <circle cx="18" cy="12" r="10" fill="#1e7038"/>
+      <!-- top highlight -->
+      <circle cx="15" cy="10" r="5"  fill="#2d8a4e" opacity="0.5"/>
+      <!-- small gold star accent -->
+      <circle cx="18" cy="12" r="2"  fill="#c8962a" opacity="0.7"/>
+    </svg>`,
 });
 
-// Custom green marker
-const greenIcon = new L.Icon({
-  iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png',
-  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-  popupAnchor: [1, -34],
-  shadowSize: [41, 41]
-});
-
-L.Marker.prototype.options.icon = DefaultIcon;
+L.Marker.prototype.options.icon = treeIcon;
 
 const i18n = {
   en: {
@@ -152,7 +154,7 @@ export default function PlantingMap() {
           <MapCenterer lat={mapCenter.lat} lng={mapCenter.lng} zoom={mapCenter.zoom} />
           
           {locations?.map(loc => (
-            <Marker key={loc.id} position={[loc.lat, loc.lng]} icon={greenIcon}>
+            <Marker key={loc.id} position={[loc.lat, loc.lng]} icon={treeIcon}>
               <Popup className="custom-popup">
                 <div className="p-1 min-w-[200px]" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
                   <h3 className="font-bold text-lg mb-1">
