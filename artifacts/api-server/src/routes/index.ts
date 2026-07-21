@@ -8,6 +8,7 @@ import submissionsRouter from "./submissions.js";
 import leaderboardRouter from "./leaderboard.js";
 import analyticsRouter from "./analytics.js";
 import badgesRouter from "./badges.js";
+import rewardsRouter from "./rewards.js";
 
 const router = Router();
 
@@ -20,5 +21,6 @@ router.use("/submissions", submissionsRouter);
 router.use("/leaderboard", leaderboardRouter);
 router.use("/analytics", analyticsRouter);
 router.use("/badges", badgesRouter);
+router.use("/rewards", rewardsRouter);
 
 export default router;

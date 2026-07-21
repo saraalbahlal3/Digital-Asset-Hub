@@ -13,11 +13,12 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { User, Settings } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { motion } from "framer-motion";
 
 const i18n = {
   en: {
@@ -94,7 +95,6 @@ export default function Profile() {
         if (updatedUser.language !== lang) {
           setLang(updatedUser.language);
         }
-        // Force refresh user in context by calling login with existing token
         const token = localStorage.getItem('token');
         if (token) login(token, updatedUser);
       },
@@ -107,153 +107,158 @@ export default function Profile() {
   const watchAvatarUrl = form.watch("avatarUrl");
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-3xl">
-      <div className="flex items-center gap-3 mb-8">
-        <Settings className="w-8 h-8 text-primary" />
-        <h1 className="text-3xl font-bold">{t.title}</h1>
-      </div>
+    <div className="min-h-[calc(100vh-var(--navbar-h,96px))] bg-background pb-20 pt-10">
+      <div className="container mx-auto px-6 max-w-4xl">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-4 mb-10">
+          <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
+            <Settings className="w-8 h-8" />
+          </div>
+          <div>
+            <h1 className="font-display text-4xl font-bold">{t.title}</h1>
+            <p className="text-muted-foreground text-lg">{t.desc}</p>
+          </div>
+        </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div className="md:col-span-1 flex flex-col items-center">
-          <Card className="w-full">
-            <CardContent className="pt-6 flex flex-col items-center text-center">
-              <Avatar className="w-32 h-32 border-4 border-muted mb-4 shadow-sm">
-                <AvatarImage src={watchAvatarUrl || user?.avatarUrl || ''} />
-                <AvatarFallback className="text-3xl bg-primary text-primary-foreground">
-                  {getInitials(lang === 'ar' ? form.watch("nameAr") : form.watch("name"))}
-                </AvatarFallback>
-              </Avatar>
-              <h2 className="text-xl font-bold">{lang === 'ar' ? user?.nameAr : user?.name}</h2>
-              <p className="text-muted-foreground">{user?.email}</p>
-              
-              <div className="w-full mt-6 space-y-2 text-sm text-left rtl:text-right">
-                <div className="flex justify-between py-2 border-b border-border">
-                  <span className="text-muted-foreground">Role</span>
-                  <span className="font-medium capitalize">{user?.role}</span>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 }} className="md:col-span-1">
+            <Card className="rounded-[2rem] border-none shadow-xl bg-card overflow-hidden">
+              <div className="h-24 bg-primary opacity-90" />
+              <CardContent className="pt-0 flex flex-col items-center text-center px-6 pb-8 relative">
+                <Avatar className="w-32 h-32 border-4 border-card shadow-lg -mt-16 mb-4">
+                  <AvatarImage src={watchAvatarUrl || user?.avatarUrl || ''} className="object-cover" />
+                  <AvatarFallback className="text-3xl font-bold bg-primary text-primary-foreground">
+                    {getInitials(lang === 'ar' ? form.watch("nameAr") : form.watch("name"))}
+                  </AvatarFallback>
+                </Avatar>
+                <h2 className="text-2xl font-bold font-display">{lang === 'ar' ? user?.nameAr : user?.name}</h2>
+                <p className="text-muted-foreground font-medium mb-6">{user?.email}</p>
+                
+                <div className="w-full space-y-3">
+                  <div className="flex justify-between items-center bg-muted/50 p-3 rounded-xl">
+                    <span className="text-xs uppercase font-bold text-muted-foreground">Role</span>
+                    <span className="font-bold text-primary capitalize">{user?.role}</span>
+                  </div>
+                  <div className="flex justify-between items-center bg-muted/50 p-3 rounded-xl">
+                    <span className="text-xs uppercase font-bold text-muted-foreground">Joined</span>
+                    <span className="font-bold">
+                      {user?.createdAt ? new Date(user.createdAt).toLocaleDateString() : '-'}
+                    </span>
+                  </div>
                 </div>
-                <div className="flex justify-between py-2 border-b border-border">
-                  <span className="text-muted-foreground">Joined</span>
-                  <span className="font-medium">
-                    {user?.createdAt ? new Date(user.createdAt).toLocaleDateString() : '-'}
-                  </span>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+              </CardContent>
+            </Card>
+          </motion.div>
 
-        <div className="md:col-span-2">
-          <Card>
-            <CardHeader>
-              <CardTitle>{t.desc}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }} className="md:col-span-2">
+            <Card className="rounded-[2rem] border-none shadow-xl bg-card">
+              <CardContent className="p-8 md:p-10">
+                <Form {...form}>
+                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                      <FormField
+                        control={form.control}
+                        name="name"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-xs uppercase font-bold text-muted-foreground">{t.name}</FormLabel>
+                            <FormControl>
+                              <Input {...field} dir="ltr" className="h-14 rounded-xl bg-muted/50 border-transparent focus-visible:ring-primary/50 text-base" />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="nameAr"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-xs uppercase font-bold text-muted-foreground">{t.nameAr}</FormLabel>
+                            <FormControl>
+                              <Input {...field} dir="rtl" className="h-14 rounded-xl bg-muted/50 border-transparent focus-visible:ring-primary/50 text-base font-arabic" />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+
                     <FormField
                       control={form.control}
-                      name="name"
+                      name="avatarUrl"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>{t.name}</FormLabel>
+                          <FormLabel className="flex items-center gap-2 text-xs uppercase font-bold text-muted-foreground">
+                            <User className="w-4 h-4" />
+                            {t.avatar}
+                          </FormLabel>
                           <FormControl>
-                            <Input {...field} dir="ltr" />
+                            <Input type="url" placeholder="https://..." {...field} dir="ltr" className="h-14 rounded-xl bg-muted/50 border-transparent focus-visible:ring-primary/50 text-base" />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
                       )}
                     />
-                    <FormField
-                      control={form.control}
-                      name="nameAr"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>{t.nameAr}</FormLabel>
-                          <FormControl>
-                            <Input {...field} dir="rtl" />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
 
-                  <FormField
-                    control={form.control}
-                    name="avatarUrl"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="flex items-center gap-2">
-                          <User className="w-4 h-4" />
-                          {t.avatar}
-                        </FormLabel>
-                        <FormControl>
-                          <Input type="url" placeholder="https://..." {...field} dir="ltr" />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                      <FormField
+                        control={form.control}
+                        name="districtId"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-xs uppercase font-bold text-muted-foreground">{t.district}</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value?.toString()}>
+                              <FormControl>
+                                <SelectTrigger className="h-14 rounded-xl bg-muted/50 border-transparent focus:ring-primary/50 text-base">
+                                  <SelectValue />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent className="rounded-xl">
+                                {districts?.map(d => (
+                                  <SelectItem key={d.id} value={d.id.toString()}>
+                                    {lang === 'ar' ? d.nameAr : d.name}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      
+                      <FormField
+                        control={form.control}
+                        name="language"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-xs uppercase font-bold text-muted-foreground">{t.languagePref}</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="h-14 rounded-xl bg-muted/50 border-transparent focus:ring-primary/50 text-base">
+                                  <SelectValue />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent className="rounded-xl">
+                                <SelectItem value="en">English</SelectItem>
+                                <SelectItem value="ar">العربية</SelectItem>
+                              </SelectContent>
+                            </Select>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                    </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <FormField
-                      control={form.control}
-                      name="districtId"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>{t.district}</FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value?.toString()}>
-                            <FormControl>
-                              <SelectTrigger>
-                                <SelectValue />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                              {districts?.map(d => (
-                                <SelectItem key={d.id} value={d.id.toString()}>
-                                  {lang === 'ar' ? d.nameAr : d.name}
-                                </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    
-                    <FormField
-                      control={form.control}
-                      name="language"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>{t.languagePref}</FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl>
-                              <SelectTrigger>
-                                <SelectValue />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                              <SelectItem value="en">English</SelectItem>
-                              <SelectItem value="ar">العربية</SelectItem>
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
-
-                  <div className="flex justify-end pt-4">
-                    <Button type="submit" disabled={updateMutation.isPending}>
-                      {updateMutation.isPending ? t.loading : t.submit}
-                    </Button>
-                  </div>
-                </form>
-              </Form>
-            </CardContent>
-          </Card>
+                    <div className="pt-6">
+                      <Button type="submit" className="w-full h-14 rounded-xl text-lg font-bold shadow-gold bg-accent text-accent-foreground hover:bg-accent/90" disabled={updateMutation.isPending}>
+                        {updateMutation.isPending ? t.loading : t.submit}
+                      </Button>
+                    </div>
+                  </form>
+                </Form>
+              </CardContent>
+            </Card>
+          </motion.div>
         </div>
       </div>
     </div>

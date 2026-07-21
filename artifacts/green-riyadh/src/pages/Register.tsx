@@ -14,31 +14,31 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Trees } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { motion } from "framer-motion";
+import { Logo } from "@/components/Logo";
 
 const i18n = {
   en: {
     title: "Join the Movement",
-    desc: "Create your Green Riyadh citizen account",
+    desc: "Create your citizen account and start planting today.",
     name: "Full Name (English)",
     nameAr: "Full Name (Arabic)",
-    email: "Email",
+    email: "Email Address",
     password: "Password",
     district: "Your District",
     selectDistrict: "Select a district",
     languagePref: "Preferred Language",
-    submit: "Register",
-    loading: "Creating account...",
+    submit: "Register Account",
+    loading: "Creating...",
     hasAccount: "Already have an account?",
-    login: "Login here",
+    login: "Sign in here",
     regError: "Registration failed. Please check your details.",
   },
   ar: {
     title: "انضم للحملة",
-    desc: "أنشئ حساب مواطن في الرياض الخضراء",
+    desc: "أنشئ حسابك وابدأ الزراعة اليوم.",
     name: "الاسم الكامل (بالإنجليزية)",
     nameAr: "الاسم الكامل (بالعربية)",
     email: "البريد الإلكتروني",
@@ -46,10 +46,10 @@ const i18n = {
     district: "الحي",
     selectDistrict: "اختر الحي",
     languagePref: "اللغة المفضلة",
-    submit: "تسجيل",
-    loading: "جاري إنشاء الحساب...",
+    submit: "إنشاء حساب",
+    loading: "جاري الإنشاء...",
     hasAccount: "لديك حساب بالفعل؟",
-    login: "سجل الدخول هنا",
+    login: "سجل دخولك هنا",
     regError: "فشل التسجيل. يرجى التحقق من بياناتك.",
   }
 };
@@ -73,13 +73,7 @@ export default function Register() {
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      name: "",
-      nameAr: "",
-      email: "",
-      password: "",
-      language: lang,
-    },
+    defaultValues: { name: "", nameAr: "", email: "", password: "", language: lang },
   });
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
@@ -89,34 +83,68 @@ export default function Register() {
         setLocation('/dashboard');
       },
       onError: () => {
-        toast({
-          variant: "destructive",
-          title: t.regError,
-        });
+        toast({ variant: "destructive", title: t.regError });
       }
     });
   };
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center p-4 bg-muted/30 py-10">
-      <Card className="w-full max-w-lg shadow-lg border-border">
-        <CardHeader className="text-center pb-2">
-          <Trees className="w-12 h-12 mx-auto mb-4 text-primary" />
-          <CardTitle className="text-2xl font-bold">{t.title}</CardTitle>
-          <CardDescription>{t.desc}</CardDescription>
-        </CardHeader>
-        <CardContent>
+    <div className="min-h-screen flex items-stretch bg-background">
+      {/* Brand Imagery Side */}
+      <div className="hidden lg:flex flex-1 relative bg-primary overflow-hidden items-center justify-center p-12">
+        <div className="absolute inset-0 z-0 opacity-20">
+          <img src="https://images.unsplash.com/photo-1466692476877-3aa0a14afc24?auto=format&fit=crop&q=80&w=2000" alt="Nature" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/50 to-transparent" />
+        </div>
+        
+        <div className="absolute -right-32 -bottom-32 text-[400px] text-white/5 font-arabic select-none pointer-events-none">
+          رؤية
+        </div>
+
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="relative z-10 text-white max-w-md"
+        >
+          <Logo light className="mb-8" />
+          <h1 className="font-display text-5xl font-bold mb-6 leading-tight">Leave a legacy.</h1>
+          <p className="text-xl text-white/80 font-light leading-relaxed">Contribute to Vision 2030 by enriching Riyadh's environment. Your actions today shape the city of tomorrow.</p>
+        </motion.div>
+      </div>
+
+      {/* Form Side */}
+      <div className="flex-1 flex items-center justify-center p-6 md:p-12 relative overflow-y-auto">
+        <div className="absolute top-8 right-8 z-10">
+           <Button variant="ghost" size="sm" asChild className="rounded-full">
+             <Link href="/">← {lang === 'ar' ? 'الرئيسية' : 'Back to Home'}</Link>
+           </Button>
+        </div>
+
+        <motion.div 
+          initial={{ opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="w-full max-w-lg py-12"
+        >
+          <div className="mb-8 lg:hidden">
+            <Logo className="mb-4" />
+          </div>
+          
+          <h2 className="font-display text-4xl font-bold mb-3">{t.title}</h2>
+          <p className="text-muted-foreground text-lg mb-10">{t.desc}</p>
+
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <FormField
                   control={form.control}
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t.name}</FormLabel>
+                      <FormLabel className="text-foreground/80 uppercase tracking-wide text-xs font-semibold">{t.name}</FormLabel>
                       <FormControl>
-                        <Input placeholder="John Doe" {...field} dir="ltr" />
+                        <Input placeholder="John Doe" {...field} dir="ltr" className="h-12 bg-muted/50 border-transparent focus-visible:ring-primary/50 rounded-xl" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -127,9 +155,9 @@ export default function Register() {
                   name="nameAr"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t.nameAr}</FormLabel>
+                      <FormLabel className="text-foreground/80 uppercase tracking-wide text-xs font-semibold">{t.nameAr}</FormLabel>
                       <FormControl>
-                        <Input placeholder="جون دو" {...field} dir="rtl" />
+                        <Input placeholder="جون دو" {...field} dir="rtl" className="h-12 bg-muted/50 border-transparent focus-visible:ring-primary/50 rounded-xl font-arabic" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -142,9 +170,9 @@ export default function Register() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t.email}</FormLabel>
+                    <FormLabel className="text-foreground/80 uppercase tracking-wide text-xs font-semibold">{t.email}</FormLabel>
                     <FormControl>
-                      <Input type="email" placeholder="citizen@example.com" {...field} dir="ltr" />
+                      <Input type="email" placeholder="citizen@example.com" {...field} dir="ltr" className="h-12 bg-muted/50 border-transparent focus-visible:ring-primary/50 rounded-xl" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -156,25 +184,25 @@ export default function Register() {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t.password}</FormLabel>
+                    <FormLabel className="text-foreground/80 uppercase tracking-wide text-xs font-semibold">{t.password}</FormLabel>
                     <FormControl>
-                      <Input type="password" placeholder="********" {...field} dir="ltr" />
+                      <Input type="password" placeholder="••••••••" {...field} dir="ltr" className="h-12 bg-muted/50 border-transparent focus-visible:ring-primary/50 rounded-xl" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <FormField
                   control={form.control}
                   name="districtId"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t.district}</FormLabel>
+                      <FormLabel className="text-foreground/80 uppercase tracking-wide text-xs font-semibold">{t.district}</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value?.toString()}>
                         <FormControl>
-                          <SelectTrigger>
+                          <SelectTrigger className="h-12 bg-muted/50 border-transparent focus:ring-primary/50 rounded-xl">
                             <SelectValue placeholder={t.selectDistrict} />
                           </SelectTrigger>
                         </FormControl>
@@ -196,10 +224,10 @@ export default function Register() {
                   name="language"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t.languagePref}</FormLabel>
+                      <FormLabel className="text-foreground/80 uppercase tracking-wide text-xs font-semibold">{t.languagePref}</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
-                          <SelectTrigger>
+                          <SelectTrigger className="h-12 bg-muted/50 border-transparent focus:ring-primary/50 rounded-xl">
                             <SelectValue />
                           </SelectTrigger>
                         </FormControl>
@@ -214,20 +242,20 @@ export default function Register() {
                 />
               </div>
 
-              <Button type="submit" className="w-full h-12 text-lg mt-4" disabled={registerMutation.isPending}>
+              <Button type="submit" className="w-full h-14 text-lg rounded-xl shadow-gold mt-6 font-medium" disabled={registerMutation.isPending}>
                 {registerMutation.isPending ? t.loading : t.submit}
               </Button>
             </form>
           </Form>
           
-          <div className="mt-6 text-center text-sm text-muted-foreground">
+          <div className="mt-8 text-center text-muted-foreground">
             {t.hasAccount}{" "}
-            <Link href="/login" className="text-primary hover:underline font-medium">
+            <Link href="/login" className="text-primary hover:text-accent font-semibold transition-colors underline underline-offset-4">
               {t.login}
             </Link>
           </div>
-        </CardContent>
-      </Card>
+        </motion.div>
+      </div>
     </div>
   );
 }

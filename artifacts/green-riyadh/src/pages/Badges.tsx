@@ -1,25 +1,27 @@
 import { useAuth } from "@/contexts/AuthContext";
 import { useListBadges, useGetUserBadges } from "@workspace/api-client-react";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Medal, Lock, Trees, Star } from "lucide-react";
+import { BadgeMark } from "@/components/BadgeMark";
 import { cn } from "@/lib/utils";
+import { motion } from "framer-motion";
 
 const i18n = {
   en: {
-    title: "Badges & Achievements",
-    desc: "Earn badges by planting trees and accumulating points. Displayed proudly on your profile and the leaderboard.",
-    earned: "Earned on",
+    title: "Accolades",
+    desc: "Symbols of your dedication. Earned by planting trees and making an impact.",
+    earned: "Earned",
     locked: "Locked",
-    reqPoints: "pts req.",
-    reqTrees: "trees req.",
+    reqPoints: "pts",
+    reqTrees: "trees",
   },
   ar: {
-    title: "الأوسمة والإنجازات",
-    desc: "احصل على الأوسمة من خلال زراعة الأشجار وجمع النقاط. تُعرض بفخر في ملفك الشخصي وقائمة المتصدرين.",
-    earned: "تم الحصول عليه في",
+    title: "الأوسمة",
+    desc: "رموز لتفانيك. تُكتسب من خلال زراعة الأشجار وصنع التأثير.",
+    earned: "مكتسب",
     locked: "مغلق",
-    reqPoints: "نقطة مطلوبة",
-    reqTrees: "شجرة مطلوبة",
+    reqPoints: "نقطة",
+    reqTrees: "شجرة",
   }
 };
 
@@ -45,82 +47,87 @@ export default function Badges() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-5xl">
-      <div className="mb-8 text-center max-w-2xl mx-auto">
-        <div className="w-16 h-16 bg-accent/10 text-accent rounded-full flex items-center justify-center mx-auto mb-4">
-          <Medal className="w-8 h-8" />
+    <div className="min-h-screen bg-background pb-20">
+      <div className="bg-primary pt-12 pb-24 px-6 relative overflow-hidden">
+        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 mix-blend-overlay"></div>
+        <div className="container mx-auto max-w-6xl relative z-10 text-center">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-2xl mx-auto">
+            <Medal className="w-16 h-16 text-accent mx-auto mb-6 drop-shadow-lg" />
+            <h1 className="font-display text-5xl font-bold text-white mb-4">
+              {t.title}
+            </h1>
+            <p className="text-xl text-white/80 font-light">{t.desc}</p>
+          </motion.div>
         </div>
-        <h1 className="text-3xl font-bold mb-2">{t.title}</h1>
-        <p className="text-muted-foreground text-lg">{t.desc}</p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-        {allBadges?.map(badge => {
-          const earned = isBadgeEarned(badge.id);
-          const earnedDate = getEarnedDate(badge.id);
+      <div className="container mx-auto px-6 max-w-6xl -mt-12 relative z-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          {allBadges?.map((badge, idx) => {
+            const earned = isBadgeEarned(badge.id);
+            const earnedDate = getEarnedDate(badge.id);
 
-          return (
-            <Card 
-              key={badge.id} 
-              className={cn(
-                "relative overflow-hidden transition-all duration-300 border-2",
-                earned ? "border-accent/50 shadow-md bg-card" : "border-border bg-muted/30 opacity-70 grayscale"
-              )}
-            >
-              {!earned && (
-                <div className="absolute top-3 right-3 text-muted-foreground z-10">
-                  <Lock className="w-5 h-5" />
-                </div>
-              )}
-              
-              {earned && (
-                <div className="absolute inset-0 bg-gradient-to-br from-accent/5 to-transparent pointer-events-none" />
-              )}
-
-              <CardHeader className="text-center pb-2 pt-6">
-                <img 
-                  src={badge.iconUrl} 
-                  alt={badge.name} 
-                  className={cn("w-20 h-20 mx-auto object-contain transition-transform duration-500", earned ? "scale-110" : "")} 
-                />
-                <CardTitle className="text-xl mt-4">
-                  {lang === 'ar' ? badge.nameAr : badge.name}
-                </CardTitle>
-                <CardDescription className="line-clamp-2 min-h-[2.5rem]">
-                  {lang === 'ar' ? badge.descriptionAr : badge.description}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="pb-6">
-                <div className="flex flex-col gap-2 text-sm mt-2">
-                  <div className="flex items-center justify-between px-3 py-1.5 rounded-md bg-background border border-border">
-                    <span className="flex items-center gap-1.5 text-muted-foreground">
-                      <Trees className="w-4 h-4 text-primary" /> {t.reqTrees}
-                    </span>
-                    <span className={cn("font-bold", (user?.treesPlanted || 0) >= badge.treesRequired ? "text-primary" : "")}>
-                      {badge.treesRequired}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between px-3 py-1.5 rounded-md bg-background border border-border">
-                    <span className="flex items-center gap-1.5 text-muted-foreground">
-                      <Star className="w-4 h-4 text-accent" /> {t.reqPoints}
-                    </span>
-                    <span className={cn("font-bold", (user?.points || 0) >= badge.pointsRequired ? "text-accent" : "")}>
-                      {badge.pointsRequired}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="mt-4 pt-4 border-t border-border text-center text-xs font-medium">
-                  {earned ? (
-                    <span className="text-accent">{t.earned} {earnedDate}</span>
-                  ) : (
-                    <span className="text-muted-foreground uppercase tracking-wider">{t.locked}</span>
+            return (
+              <motion.div
+                key={badge.id}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5, delay: idx * 0.05 }}
+              >
+                <Card 
+                  className={cn(
+                    "rounded-[2rem] border-none shadow-lg overflow-hidden h-full flex flex-col relative transition-all duration-500",
+                    earned ? "bg-card hover:-translate-y-2 hover:shadow-xl" : "bg-muted/80 opacity-80"
                   )}
-                </div>
-              </CardContent>
-            </Card>
-          );
-        })}
+                >
+                  {earned && (
+                    <div className="absolute inset-0 bg-gradient-to-br from-accent/10 to-transparent opacity-50 pointer-events-none" />
+                  )}
+                  
+                  {!earned && (
+                    <div className="absolute top-4 right-4 text-muted-foreground/50 z-10">
+                      <Lock className="w-5 h-5" />
+                    </div>
+                  )}
+
+                  <CardContent className="p-8 flex flex-col items-center text-center flex-grow relative z-10">
+                    <div className="mb-6">
+                      <BadgeMark earned={earned} grade={badge.id} size={96} />
+                    </div>
+                    
+                    <h3 className={cn("font-display text-2xl font-bold mb-2", earned ? "text-foreground" : "text-muted-foreground")}>
+                      {lang === 'ar' ? badge.nameAr : badge.name}
+                    </h3>
+                    
+                    <p className="text-sm text-muted-foreground line-clamp-2 mb-6 flex-grow">
+                      {lang === 'ar' ? badge.descriptionAr : badge.description}
+                    </p>
+
+                    <div className="w-full flex justify-center gap-4 mb-6">
+                      <div className="flex flex-col items-center">
+                        <span className="text-xs uppercase font-bold text-muted-foreground">{t.reqTrees}</span>
+                        <span className={cn("font-bold text-lg flex items-center gap-1", (user?.treesPlanted || 0) >= badge.treesRequired ? "text-primary" : "text-muted-foreground")}>
+                          <Trees className="w-4 h-4" /> {badge.treesRequired}
+                        </span>
+                      </div>
+                      <div className="w-px h-8 bg-border"></div>
+                      <div className="flex flex-col items-center">
+                        <span className="text-xs uppercase font-bold text-muted-foreground">{t.reqPoints}</span>
+                        <span className={cn("font-bold text-lg flex items-center gap-1", (user?.points || 0) >= badge.pointsRequired ? "text-accent" : "text-muted-foreground")}>
+                          <Star className="w-4 h-4" /> {badge.pointsRequired}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className={cn("text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full w-full", earned ? "bg-accent/10 text-accent" : "bg-muted-foreground/10 text-muted-foreground")}>
+                      {earned ? `${t.earned} ${earnedDate}` : t.locked}
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </div>
   );
